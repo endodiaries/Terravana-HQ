@@ -34,7 +34,7 @@ Agreed with the owner on 18 Dec 2026. Each phase ends with lint, build and a loc
 
 0. **Setup** (done 18 Dec 2026): Next.js, Supabase helpers, GSAP, tests, brief.
 1. **Design system and layout:** yellow and black colours, Plus Jakarta Sans and Cormorant Garamond, buttons, cards; header with mobile menu, footer, floating WhatsApp button, page-not-found page. Checked at phone, tablet and laptop widths.
-2. **Database:** a Supabase project for Terravana; tables for services, packages, destinations, testimonials, statistics, articles and enquiries, each locked down so visitors can only read published content and send enquiries; filled with the old site's content.
+2. **Database** (done 18 Dec 2026): a Supabase project for Terravana; tables for services, packages, destinations, testimonials, statistics, articles and enquiries, each locked down so visitors can only read published content and send enquiries; filled with the old site's content.
 3. **Homepage:** every section above, with motion kept calm and fast.
 4. **Service pages:** Services, the four service pages, Visa services, Packages, Experiences, Corporate & private, How it works, About.
 5. **Destinations:** the regions page and a page per region in the trip-page layout from the reference.

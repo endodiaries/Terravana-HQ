@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import type { Database } from "./types";
 import { assertSupabaseEnv, supabaseKey, supabaseUrl } from "./env";
 
 /**
@@ -8,7 +9,7 @@ import { assertSupabaseEnv, supabaseKey, supabaseUrl } from "./env";
  */
 export function createPublicClient() {
   assertSupabaseEnv();
-  return createClient(supabaseUrl, supabaseKey, {
+  return createClient<Database>(supabaseUrl, supabaseKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }

@@ -20,7 +20,7 @@ Terravana is a **travel agency** (owner, 18 Dec 2026). The owner has their own d
 
 ## 2. Tech stack (owner, 18 Dec 2026: same stack as Ebonímode)
 - Next.js 16 (App Router) + TypeScript (strict) + Tailwind CSS 4. See AGENTS.md: read `node_modules/next/dist/docs/` before using framework APIs.
-- Supabase (Postgres, Auth, RLS on every table, Edge Functions). Helpers in `src/lib/supabase/`. Never expose the service-role key; never disable RLS.
+- Supabase (Postgres, Auth, RLS on every table, Edge Functions). Project **Terravana**, id `syrimwypviqrelzqaapw`, London (eu-west-2), in the owner's free "Ebonimade" organisation (created 18 Dec 2026). Migrations in `supabase/migrations/` (0001 schema, 0002 old-site content, 0003 function lock-down); regenerate `src/lib/supabase/types.ts` after each. Helpers in `src/lib/supabase/`; cached content readers in `src/lib/content.ts`. Visitors read only published rows; enquiries go in only through `submit_enquiry()`, called by the website's server with the service-role key, never from the browser. Admins are rows in `public.admins`; `private.is_admin()` is not exposed by the API. Never expose the service-role key; never disable RLS.
 - Cloudinary for images and video (store `public_id`, deliver with `f_auto,q_auto`).
 - Resend for email. GSAP (`gsap`, `@gsap/react`) for animation, loaded lazily in client components with `useGSAP()`.
 - Tests: Vitest (`npm test`, `tests/unit/`), Playwright with axe (`npm run test:e2e`).
