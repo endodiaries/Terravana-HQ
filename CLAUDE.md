@@ -26,5 +26,8 @@ Terravana is a **travel agency** (owner, 18 Dec 2026). The owner has their own d
 - Tests: Vitest (`npm test`, `tests/unit/`), Playwright with axe (`npm run test:e2e`).
 - All secrets in environment variables; keep `.env.example` current.
 
+## 2.1 Build plan
+Follow `PLAN.md` (agreed 18 Dec 2026): the page list, the three homepage buttons, admin, and phases 0 to 9.
+
 ## 3. Quality gates
 Responsive at 360, 390, 768, 1024, 1280 px with no sideways scroll; 44px tap targets; Lighthouse mobile 90+; WCAG 2.2 AA; unique titles and descriptions; reduced motion honoured.

@@ -1,0 +1,47 @@
+# Terravana HQ: build plan
+
+Agreed with the owner on 18 Dec 2026. Each phase ends with lint, build and a local commit, then a short report; the next phase starts only on the owner's go-ahead. Nothing is pushed unless the owner says "push".
+
+## The site
+
+| Page | What it holds | Content from |
+|---|---|---|
+| Home | Photo hero with Plan Your Trip, Start Your Application, Speak to an Expert; the four main services; packages; destinations by region; how it works; why choose Terravana; statistics*; testimonials*; latest articles* | Old site + revamp plan |
+| Services | Flight Booking, Hotel Reservations, Visa Processing, Travel Planning first, then the rest (concierge, corporate, experiences, insurance, custom) | Old site |
+| Service pages | One page each for the four main services: what is included, how to start, one enquiry button | Old site |
+| Visa services | Visa types, the five-step process, the "no guaranteed approval" note, visa + travel combos | Old site |
+| Packages | Visa-only, travel + visa and corporate packages side by side to compare; "custom quote" or "starting from" | Old site |
+| Destinations | Six regions with photos and "Starting from" prices (Africa $4,500, Europe $3,800, Middle East $5,200, Islands $4,200, Asia $3,500, Americas $4,900) | Old site, prices confirmed |
+| Destination pages | Gallery, what to expect, sample experiences, starting price box with "Plan this trip" | Old site; more detail when the owner sends it |
+| Experiences | Luxury getaways, wellness retreats, cultural escapes, adventure, group, custom | Old site |
+| Corporate & private | Corporate services and private clients | Old site |
+| How it works | Five steps from vision to journey | Old site |
+| About | Story, mission, philosophy, values, who we serve | Old site |
+| Stories* | Client testimonials and visa success stories | Owner, when ready |
+| Journal* | Articles on destinations, visas and travel planning | Owner, when ready |
+| Contact / Plan your trip | Enquiry form (name, email, phone/WhatsApp, service, destination, travel dates, travellers, message), WhatsApp, email, hours | Old site |
+| Privacy, Terms, Page not found | Legal text; hello@terravanahq.com | Old site |
+
+\* Hidden until real content exists. No invented numbers, quotes or articles.
+
+**The three homepage buttons:** Plan Your Trip opens the enquiry form set to travel planning; Start Your Application opens it set to visa services; Speak to an Expert opens WhatsApp with a short pre-filled message.
+
+**On every page:** header with the logo, menu, social links and a Plan Your Trip button; a floating WhatsApp button; a footer with services, company links, contact details, Instagram, Facebook and TikTok.
+
+**Admin (signed-in owner only):** read and answer enquiries; edit destinations, packages, testimonials, statistics and articles; upload photos (Cloudinary).
+
+## Phases
+
+0. **Setup** (done 18 Dec 2026): Next.js, Supabase helpers, GSAP, tests, brief.
+1. **Design system and layout:** yellow and black colours, Plus Jakarta Sans and Cormorant Garamond, buttons, cards; header with mobile menu, footer, floating WhatsApp button, page-not-found page. Checked at phone, tablet and laptop widths.
+2. **Database:** a Supabase project for Terravana; tables for services, packages, destinations, testimonials, statistics, articles and enquiries, each locked down so visitors can only read published content and send enquiries; filled with the old site's content.
+3. **Homepage:** every section above, with motion kept calm and fast.
+4. **Service pages:** Services, the four service pages, Visa services, Packages, Experiences, Corporate & private, How it works, About.
+5. **Destinations:** the regions page and a page per region in the trip-page layout from the reference.
+6. **Enquiries:** the form with the right service chosen from each button, spam protection, a thank-you page, an email to hello@terravanahq.com for every enquiry (Resend) and a confirmation email to the visitor.
+7. **Stories and Journal:** testimonials and articles pages, shown once the first real ones are added.
+8. **Admin:** sign-in, enquiries inbox, and editing for every content type.
+9. **Polish and launch:** search engine set-up, sitemap, social previews, analytics with a cookie notice, accessibility and speed checks, old page addresses sent to the new ones, the domain and a valid security certificate, then a before-and-after report.
+
+## Waiting on the owner (not blocking)
+TikTok link; real statistics; testimonials and visa success stories; trip photos (licensed stock in the meantime, if approved); hosting choice; any destination detail beyond the old site.
