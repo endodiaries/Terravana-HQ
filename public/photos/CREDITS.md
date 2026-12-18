@@ -20,3 +20,9 @@ Free-licence photos from Unsplash (unsplash.com/license: free for commercial use
 - culture.jpg (1000x1500): an outdoor market with baskets of food on display. https://unsplash.com/photos/an-outdoor-market-with-baskets-of-food-on-display-u5SN6S2fmi0
 - adventure.jpg (1000x1500): a group of hot air balloons in the sky. https://unsplash.com/photos/a-group-of-hot-air-balloons-in-the-sky-iQabnk3kBg4
 - luxury.jpg (1000x563): An infinity pool overlooking a blue bay with distant islands under a clear sky. https://unsplash.com/photos/infinity-pool-overlooking-blue-bay-XtnNrQYC7ts
+- group.jpg (1200x1800): people walking on dirt road between trees during daytime. https://unsplash.com/photos/people-walking-on-dirt-road-between-trees-during-daytime-jWv1ILisuSc
+- custom.jpg (1400x933): a tent set up in the middle of a field. https://unsplash.com/photos/a-tent-set-up-in-the-middle-of-a-field-KdLpF86EL-8
+- corporate.jpg (2400x1799): Luxurious interior of a private jet with comfortable seating. https://unsplash.com/photos/luxurious-interior-of-a-private-jet-with-comfortable-seating-ogUyaf8JWA4
+- couple.jpg (1400x933): a man and woman sitting on the beach watching the sunset. https://unsplash.com/photos/a-man-and-woman-sitting-on-the-beach-watching-the-sunset-33o_WKC_c1A
+- family.jpg (1400x933): 2 women standing on beach during daytime. https://unsplash.com/photos/2-women-standing-on-beach-during-daytime-rpxndqJetU8
+- lobby.jpg (2400x1576): Elegant interior with a stunning outdoor view. https://unsplash.com/photos/elegant-interior-with-a-stunning-outdoor-view-2emvg3WMluM

@@ -11,12 +11,19 @@ const STEPS = [
 ];
 
 /** Numbered steps with line icons, like the reference's "How it works". */
-export function HowItWorks() {
+export function HowItWorks({
+  title = "How it works",
+  showLink = true,
+}: {
+  title?: string;
+  /** The homepage links to the full process; the How it works page itself does not. */
+  showLink?: boolean;
+}) {
   return (
     <section aria-labelledby="how-it-works" className="container-site pt-24 md:pt-36">
       <div className="grid gap-6 lg:grid-cols-2 lg:items-end" data-reveal>
         <h2 id="how-it-works" className="h-xl">
-          How it works
+          {title}
         </h2>
         <p className="max-w-[40ch] text-lg text-soft">
           Simple. Visual. Calm. Remove friction from your travel planning.
@@ -36,10 +43,12 @@ export function HowItWorks() {
         ))}
       </ol>
 
-      <Link href="/how-it-works" className="mt-12 inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight hover:text-sun">
-        See the full process
-        <ArrowRightIcon className="size-4" />
-      </Link>
+      {showLink ? (
+        <Link href="/how-it-works" className="mt-12 inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight hover:text-sun">
+          See the full process
+          <ArrowRightIcon className="size-4" />
+        </Link>
+      ) : null}
     </section>
   );
 }

@@ -36,7 +36,7 @@ Agreed with the owner on 18 Dec 2026. Each phase ends with lint, build and a loc
 1. **Design system and layout:** yellow and black colours, Plus Jakarta Sans and Cormorant Garamond, buttons, cards; header with mobile menu, footer, floating WhatsApp button, page-not-found page. Checked at phone, tablet and laptop widths.
 2. **Database** (done 18 Dec 2026): a Supabase project for Terravana; tables for services, packages, destinations, testimonials, statistics, articles and enquiries, each locked down so visitors can only read published content and send enquiries; filled with the old site's content.
 3. **Homepage** (done 19 Dec 2026, in the vita-travel look): every section above, with motion kept calm and fast.
-4. **Service pages:** Services, the four service pages, Visa services, Packages, Experiences, Corporate & private, How it works, About.
+4. **Service pages** (done 19 Dec 2026): Services, Flight booking, Hotel reservations and Travel planning (Visa processing goes to Visa services), Visa services, Packages, Experiences, Corporate & private, How it works, About, all in the old site's words.
 5. **Destinations:** the regions page and a page per region in the trip-page layout from the reference.
 6. **Enquiries:** the form with the right service chosen from each button, spam protection, a thank-you page, an email to hello@terravanahq.com for every enquiry (Resend) and a confirmation email to the visitor.
 7. **Stories and Journal:** testimonials and articles pages, shown once the first real ones are added.

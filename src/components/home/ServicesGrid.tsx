@@ -14,15 +14,27 @@ export const SERVICE_HREF: Record<string, string> = {
 };
 
 /** The four main services as photo cells divided by lines, like the reference's statistics row. */
-export function ServicesGrid({ services }: { services: Service[] }) {
+export function ServicesGrid({
+  services,
+  intro = true,
+  headingLevel = "h3",
+}: {
+  services: Service[];
+  /** The homepage's "What we do" opening; inner pages pass false and give their own heading. */
+  intro?: boolean;
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
   return (
-    <section aria-labelledby="what-we-do" className="pt-24 md:pt-36">
-      <SectionIntro id="what-we-do" label="What we do" title="From visas to experiences, we handle it all">
-        <p className="lead mt-6 max-w-[40ch] text-soft">Everything you need for seamless travel, under one roof.</p>
-      </SectionIntro>
+    <section aria-labelledby={intro ? "what-we-do" : undefined} aria-label={intro ? undefined : "Main services"} className={intro ? "pt-24 md:pt-36" : ""}>
+      {intro ? (
+        <SectionIntro id="what-we-do" label="What we do" title="From visas to experiences, we handle it all">
+          <p className="lead mt-6 max-w-[40ch] text-soft">Everything you need for seamless travel, under one roof.</p>
+        </SectionIntro>
+      ) : null}
 
-      <ul className="mt-16 grid border-t border-line sm:grid-cols-2 md:mt-24 xl:grid-cols-4">
-        {services.map((service, i) => {
+      <ul className={`grid border-t border-line sm:grid-cols-2 ${intro ? "mt-16 md:mt-24" : ""} ${services.length >= 4 ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
+        {services.map((service) => {
           const photo = SERVICE_PHOTOS[service.slug];
           const href = SERVICE_HREF[service.slug] ?? "/services";
           return (
@@ -33,8 +45,8 @@ export function ServicesGrid({ services }: { services: Service[] }) {
             >
               <Link href={href} className="group flex h-full flex-col p-4 md:p-6 lg:p-10">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-xl font-semibold tracking-[-0.04em]">{service.title}</h3>
-                  <span className="text-[0.9375rem] font-medium text-faint tabular-nums">/ 0{i + 1}</span>
+                  <Heading className="text-xl font-semibold tracking-[-0.04em]">{service.title}</Heading>
+                  <span className="text-[0.9375rem] font-medium text-faint tabular-nums">/ {String(service.position).padStart(2, "0")}</span>
                 </div>
                 {photo ? (
                   <div className="mt-5 aspect-[4/3] overflow-hidden">

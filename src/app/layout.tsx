@@ -54,7 +54,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <WhatsAppButton />
+        <aside aria-label="Chat on WhatsApp">
+          <WhatsAppButton />
+        </aside>
         <ScrollEffects />
       </body>
     </html>
