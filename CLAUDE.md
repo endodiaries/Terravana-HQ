@@ -13,6 +13,8 @@ Terravana is a **travel agency** (owner, 18 Dec 2026). The owner has their own d
 - **Colours (owner, 18 Dec 2026):** keep the logo's yellow and black: signal yellow `#fece00` with near-black `#1a1a1a` / `#0a0a0a` on white.
 - **Logo:** `reference/old-site/logo_dark.png` and `logo_light.png` (yellow T square, plane and sun). Never redraw or recolour it.
 - **Enquiries only (owner, 18 Dec 2026):** no online payments or deposits. Every trip, package and service leads to WhatsApp (+234 808 233 9510) or the enquiry form (name, email, phone/WhatsApp, service type, destination, message).
+- **Email (owner, 18 Dec 2026):** hello@terravanahq.com everywhere, including the Privacy page (the old site's terravanahqlimited@gmail.com is retired).
+- **Destination prices (confirmed by the owner, 18 Dec 2026):** Africa from $4,500, Europe from $3,800, Middle East from $5,200, Island Destinations from $4,200, Asia from $3,500, The Americas from $4,900. Packages are custom quote.
 - **Layout reference:** vita-travel.webflow.io, for structure and mood only (full-screen photo hero, stats band, photo cards, numbered steps, region tiles, trip pages with gallery, tabs, included/not included and a "Get in touch" price box). Never copy its name, logo, photos, words or its teal and orange.
 
 ## 2. Tech stack (owner, 18 Dec 2026: same stack as Ebonímode)
