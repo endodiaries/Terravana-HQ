@@ -9,7 +9,11 @@ Loaded every session. This is the standing brief; the brand and product sections
 - This project is separate from Ebonímode: none of Ebonímode's brand or design rules apply here.
 
 ## 1. Brand
-Terravana is a **travel agency** (owner, 18 Dec 2026). The owner has their own design for it: build from that design only, never from Ebonímode's look. Audience, services, voice, logo, colours and type: to be taken from the owner's design and brief.
+Terravana is a **travel agency** (owner, 18 Dec 2026). The owner has their own design for it: build from that design only, never from Ebonímode's look. Audience, services and voice: from the old site's text in `reference/old-site/content.txt` (the owner's own words; reuse them, never invent).
+- **Colours (owner, 18 Dec 2026):** keep the logo's yellow and black: signal yellow `#fece00` with near-black `#1a1a1a` / `#0a0a0a` on white.
+- **Logo:** `reference/old-site/logo_dark.png` and `logo_light.png` (yellow T square, plane and sun). Never redraw or recolour it.
+- **Enquiries only (owner, 18 Dec 2026):** no online payments or deposits. Every trip, package and service leads to WhatsApp (+234 808 233 9510) or the enquiry form (name, email, phone/WhatsApp, service type, destination, message).
+- **Layout reference:** vita-travel.webflow.io, for structure and mood only (full-screen photo hero, stats band, photo cards, numbered steps, region tiles, trip pages with gallery, tabs, included/not included and a "Get in touch" price box). Never copy its name, logo, photos, words or its teal and orange.
 
 ## 2. Tech stack (owner, 18 Dec 2026: same stack as Ebonímode)
 - Next.js 16 (App Router) + TypeScript (strict) + Tailwind CSS 4. See AGENTS.md: read `node_modules/next/dist/docs/` before using framework APIs.
