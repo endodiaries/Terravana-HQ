@@ -9,7 +9,7 @@ Loaded every session. This is the standing brief; the brand and product sections
 - This project is separate from Ebonímode: none of Ebonímode's brand or design rules apply here.
 
 ## 1. Brand
-_To be agreed with the owner: what Terravana is, who it is for, voice, logo, colours, type._
+Terravana is a **travel agency** (owner, 18 Dec 2026). The owner has their own design for it: build from that design only, never from Ebonímode's look. Audience, services, voice, logo, colours and type: to be taken from the owner's design and brief.
 
 ## 2. Tech stack (owner, 18 Dec 2026: same stack as Ebonímode)
 - Next.js 16 (App Router) + TypeScript (strict) + Tailwind CSS 4. See AGENTS.md: read `node_modules/next/dist/docs/` before using framework APIs.
