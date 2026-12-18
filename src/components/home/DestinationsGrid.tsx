@@ -5,12 +5,12 @@ import type { Destination } from "@/lib/content";
 import { formatStartingPrice } from "@/lib/format";
 import { DESTINATION_PHOTOS } from "@/lib/photos";
 
-function planHref(name: string) {
+export function planHref(name: string) {
   return `/contact?service=travel-planning&destination=${encodeURIComponent(name)}`;
 }
 
 /** Sentence case for the old site's highlight lists ("Safari experiences, cultural immersions, ..."). */
-function highlights(summary: string) {
+export function highlights(summary: string) {
   return summary
     .split(",")
     .map((s) => s.trim())
@@ -19,31 +19,43 @@ function highlights(summary: string) {
 }
 
 /** Two cards to a row divided by lines, like the reference's featured retreats. */
-export function DestinationsGrid({ destinations }: { destinations: Destination[] }) {
+export function DestinationsGrid({
+  destinations,
+  intro = true,
+  headingLevel = "h3",
+}: {
+  destinations: Destination[];
+  /** The homepage opens with its own heading; the Destinations page has its h1 above instead. */
+  intro?: boolean;
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
   return (
-    <section aria-labelledby="destinations" className="pt-24 md:pt-36">
-      <div className="container-site grid gap-6 lg:grid-cols-2 lg:items-end" data-reveal>
-        <h2 id="destinations" className="h-xl">
-          Destinations
-        </h2>
-        <p className="max-w-[44ch] text-lg text-soft">
-          Curated destinations across Africa, Europe, Middle East, and beyond. Inspiration and exploration: discover
-          where we curate exceptional travel experiences.
-        </p>
-      </div>
+    <section aria-labelledby={intro ? "destinations" : undefined} aria-label={intro ? undefined : "Our destinations"} className={intro ? "pt-24 md:pt-36" : ""}>
+      {intro ? (
+        <div className="container-site grid gap-6 lg:grid-cols-2 lg:items-end" data-reveal>
+          <h2 id="destinations" className="h-xl">
+            Destinations
+          </h2>
+          <p className="max-w-[44ch] text-lg text-soft">
+            Curated destinations across Africa, Europe, Middle East, and beyond. Inspiration and exploration: discover
+            where we curate exceptional travel experiences.
+          </p>
+        </div>
+      ) : null}
 
-      <ul className="mt-12 grid border-t border-line md:mt-16 lg:grid-cols-2">
+      <ul className={`grid border-t border-line lg:grid-cols-2 ${intro ? "mt-12 md:mt-16" : ""}`}>
         {destinations.map((d) => {
           const photo = DESTINATION_PHOTOS[d.slug];
           return (
             <li key={d.id} className="border-b border-line lg:odd:border-r" data-reveal>
               <article className="grid gap-5 p-4 sm:grid-cols-2 sm:grid-rows-[auto_1fr_auto] sm:gap-x-6 md:p-6 lg:gap-x-10 lg:p-10">
                 <header>
-                  <h3 className="h-md">
+                  <Heading className="h-md">
                     <Link href={`/destinations/${d.slug}`} className="hover:text-sun">
                       {d.name}
                     </Link>
-                  </h3>
+                  </Heading>
                   <p className="mt-2 text-lg font-semibold tracking-tight">
                     {d.starting_price_usd ? <span className="font-normal text-soft">from </span> : null}
                     <span className="tabular-nums">{formatStartingPrice(d.starting_price_usd)}</span>
