@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Terravana design tokens. Yellow and black from the logo, on white (owner, 18 Dec 2026).
+ * Yellow is for fills and small accents only: it fails contrast as text on white,
+ * so text on yellow is always ink, and yellow text appears only on night.
+ */
+@theme {
+  --color-sun: #fece00;
+  --color-sun-deep: #e6b800;
+  --color-sun-soft: #fff6cc;
+  --color-ink: #1a1a1a;
+  --color-night: #0a0a0a;
+  --color-charcoal: #1c1c1e;
+  --color-muted: #6b6762;
+  --color-stone: #b8b3ac;
+  --color-mist: #f6f5f2;
+  --color-line: rgb(0 0 0 / 0.08);
+  --color-whatsapp: #1da851; /* a touch deeper than WhatsApp green, so the button reaches 3:1 on white */
+
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Plus Jakarta Sans for everything; Cormorant Garamond italic for one accent word in a heading. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-cormorant), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Page width: up to 1408px with comfortable side margins. */
+  .container-site {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-site {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* The serif accent word in a heading, as on the old site ("Curated for the extraordinary"). */
+  .accent {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Small label above a heading, with a yellow dot. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-sun);
+  }
+
+  /* Pill buttons: primary is yellow with ink text; dark and outline for other actions. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 200ms var(--ease-brand),
+      color 200ms var(--ease-brand),
+      border-color 200ms var(--ease-brand),
+      transform 150ms var(--ease-brand);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  .btn-primary:hover {
+    background: var(--color-sun-deep);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: #000;
+  }
+  .btn-outline {
+    border: 1px solid currentColor;
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+  }
+  .btn-outline-light {
+    border: 1px solid rgb(255 255 255 / 0.5);
+    color: #fff;
+  }
+  .btn-outline-light:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-ink);
+  }
+
+  /* Underlined text link that thickens on hover. */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
