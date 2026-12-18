@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import type { ReactNode, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -72,6 +72,70 @@ export function MailIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}>
       <rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" />
+    </svg>
+  );
+}
+
+/** Line icons for the How it works steps (1.25 stroke, like the reference's line drawings). */
+function LineIcon({ children, ...props }: IconProps & { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={1.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}>
+      {children}
+    </svg>
+  );
+}
+
+export function VisionIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <path d="M8 12h32a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H22l-9 7v-7H8a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z" />
+      <path d="M14 21h20M14 26h13" />
+    </LineIcon>
+  );
+}
+
+export function StrategyIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <path d="M13 6h17l8 8v28H13z" />
+      <path d="M30 6v8h8" />
+      <path d="m19 27 4 4 8-9" />
+    </LineIcon>
+  );
+}
+
+export function CurationIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <circle cx="24" cy="24" r="18" />
+      <path d="m31 17-4.5 9.5L17 31l4.5-9.5z" />
+      <circle cx="24" cy="24" r="1" />
+    </LineIcon>
+  );
+}
+
+export function ExecutionIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <rect x="9" y="10" width="30" height="31" rx="2" />
+      <path d="M18 7h12v6H18zM15 22h4M15 29h4M23 22h10M23 29h10" />
+    </LineIcon>
+  );
+}
+
+export function JourneyIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <path d="M42 8 6 22l13 5 5 13Z" />
+      <path d="m19 27 23-19" />
+    </LineIcon>
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden="true" focusable="false" {...props}>
+      <path d="M12 4v16M4 12h16" />
     </svg>
   );
 }

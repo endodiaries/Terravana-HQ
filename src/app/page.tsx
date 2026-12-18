@@ -1,34 +1,38 @@
-import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
-import { PLAN_TRIP_HREF, START_APPLICATION_HREF, whatsappLink } from "@/lib/site";
+import { AboutSection } from "@/components/home/AboutSection";
+import { DestinationsGrid } from "@/components/home/DestinationsGrid";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { PackagesBand } from "@/components/home/PackagesBand";
+import { ServicesGrid } from "@/components/home/ServicesGrid";
+import { Testimonials } from "@/components/home/Testimonials";
+import { WhyTerravana } from "@/components/home/WhyTerravana";
+import { getDestinations, getExperiences, getPackages, getServices, getStats, getTestimonials } from "@/lib/content";
 
 /**
- * Temporary homepage for phase 1, so the header, footer and buttons can be reviewed.
- * The full homepage (photo hero and every section in PLAN.md) is phase 3.
+ * Homepage, laid out like vita-travel.webflow.io (owner, 19 Dec 2026) with Terravana's own content:
+ * hero, what we do, who we are, destinations, travel + visa band, how it works, why Terravana,
+ * client stories (only once real ones exist), then the footer's closing invitation.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const [services, destinations, packages, experiences, stats, testimonials] = await Promise.all([
+    getServices("main"),
+    getDestinations(),
+    getPackages(),
+    getExperiences(),
+    getStats(),
+    getTestimonials(),
+  ]);
+
   return (
-    <section className="container-site py-20 md:py-32">
-      <p className="eyebrow">Luxury Travel &amp; Lifestyle</p>
-      <h1 className="mt-5 max-w-4xl text-5xl md:text-7xl lg:text-8xl">
-        Travel made <span className="accent">easy</span>
-      </h1>
-      <p className="mt-6 max-w-xl text-lg text-muted">
-        Premium lifestyle and travel solutions. From visa advisory to curated experiences, we handle your entire
-        journey.
-      </p>
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Link href={PLAN_TRIP_HREF} className="btn btn-primary">
-          Plan Your Trip
-          <ArrowRightIcon className="size-4" />
-        </Link>
-        <Link href={START_APPLICATION_HREF} className="btn btn-dark">
-          Start Your Application
-        </Link>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-          Speak to an Expert
-        </a>
-      </div>
-    </section>
+    <>
+      <Hero />
+      <ServicesGrid services={services} />
+      <AboutSection stats={stats} />
+      <DestinationsGrid destinations={destinations} />
+      <PackagesBand packages={packages.filter((p) => p.category === "travel-visa").slice(0, 3)} />
+      <HowItWorks />
+      <WhyTerravana experiences={experiences} />
+      <Testimonials items={testimonials} />
+    </>
   );
 }

@@ -1,47 +1,45 @@
 @import "tailwindcss";
 
 /*
- * Terravana design tokens. Yellow and black from the logo, on white (owner, 18 Dec 2026).
- * Yellow is for fills and small accents only: it fails contrast as text on white,
- * so text on yellow is always ink, and yellow text appears only on night.
+ * Terravana design tokens (owner, 19 Dec 2026: the site should look like vita-travel.webflow.io).
+ * Dark throughout like the reference, in Terravana's own black and yellow: near-black pages,
+ * white type in Inter set tight, thin grid lines between cells, square photos, pill buttons,
+ * and yellow as the one accent (it replaces the reference's orange). Text on yellow is always ink.
  */
 @theme {
   --color-sun: #fece00;
   --color-sun-deep: #e6b800;
-  --color-sun-soft: #fff6cc;
-  --color-ink: #1a1a1a;
+  --color-ink: #0f0f0f;
   --color-night: #0a0a0a;
-  --color-charcoal: #1c1c1e;
-  --color-muted: #6b6762;
-  --color-stone: #b8b3ac;
-  --color-mist: #f6f5f2;
-  --color-line: rgb(0 0 0 / 0.08);
-  --color-whatsapp: #1da851; /* a touch deeper than WhatsApp green, so the button reaches 3:1 on white */
-
-  --radius-card: 1.25rem;
-  --radius-panel: 2rem;
+  --color-surface: #161616;
+  --color-surface-2: #202020;
+  --color-paper: #ffffff;
+  --color-soft: rgb(255 255 255 / 0.66);
+  --color-faint: rgb(255 255 255 / 0.55);
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-whatsapp: #1da851; /* a touch deeper than WhatsApp green, so the button reaches 3:1 */
 
   --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Plus Jakarta Sans for everything; Cormorant Garamond italic for one accent word in a heading. */
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-accent: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
+    background: var(--color-night);
+    color-scheme: dark;
   }
 
   body {
-    background: #fff;
-    color: var(--color-ink);
+    background: var(--color-night);
+    color: var(--color-paper);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -51,8 +49,8 @@
   h3,
   h4 {
     font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
     text-wrap: balance;
   }
 
@@ -66,9 +64,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-sun);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -79,105 +76,123 @@
 }
 
 @layer components {
-  /* Page width: up to 1408px with comfortable side margins. */
+  /* Page width with the reference's 40px side margins on laptops. */
   .container-site {
     width: 100%;
-    max-width: 88rem;
+    max-width: 90rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: 1rem;
   }
   @media (min-width: 768px) {
     .container-site {
-      padding-inline: 2rem;
+      padding-inline: 1.5rem;
     }
   }
-  @media (min-width: 1280px) {
+  @media (min-width: 1024px) {
     .container-site {
-      padding-inline: 3rem;
+      padding-inline: 2.5rem;
     }
   }
 
-  /* The serif accent word in a heading, as on the old site ("Curated for the extraordinary"). */
-  .accent {
-    font-family: var(--font-accent);
-    font-style: italic;
+  /* Heading sizes, fluid between phone and laptop. */
+  .display {
+    font-size: clamp(5.5rem, 19vw, 17rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+  }
+  .h-xl {
+    font-size: clamp(2.375rem, 5.2vw, 4.5rem);
+  }
+  .h-lg {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+  }
+  .h-md {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    letter-spacing: -0.04em;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
   }
 
-  /* Small label above a heading, with a yellow dot. */
-  .eyebrow {
+  /* Small label beside a section heading, with a yellow square from the logo. */
+  .section-label {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--color-muted);
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
-  .eyebrow::before {
+  .section-label::before {
     content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: var(--color-sun);
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2.5px solid var(--color-sun);
   }
 
-  /* Pill buttons: primary is yellow with ink text; dark and outline for other actions. */
+  /* Pill buttons. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     min-height: 2.75rem;
-    padding: 0.75rem 1.5rem;
+    padding: 0.875rem 1.75rem;
     border-radius: 999px;
     font-size: 0.9375rem;
     font-weight: 600;
-    line-height: 1.2;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     white-space: nowrap;
     transition:
-      background-color 200ms var(--ease-brand),
-      color 200ms var(--ease-brand),
-      border-color 200ms var(--ease-brand),
+      background-color 250ms var(--ease-brand),
+      color 250ms var(--ease-brand),
+      border-color 250ms var(--ease-brand),
       transform 150ms var(--ease-brand);
   }
   .btn:active {
     transform: scale(0.98);
   }
-  .btn-primary {
+  .btn-sun {
     background: var(--color-sun);
     color: var(--color-ink);
   }
-  .btn-primary:hover {
-    background: var(--color-sun-deep);
+  .btn-sun:hover {
+    background: #fff;
   }
-  .btn-dark {
-    background: var(--color-ink);
+  .btn-white {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-white:hover {
+    background: var(--color-sun);
+  }
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.45);
     color: #fff;
   }
-  .btn-dark:hover {
-    background: #000;
-  }
-  .btn-outline {
-    border: 1px solid currentColor;
-  }
-  .btn-outline:hover {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: #fff;
-  }
-  .btn-outline-light {
-    border: 1px solid rgb(255 255 255 / 0.5);
-    color: #fff;
-  }
-  .btn-outline-light:hover {
+  .btn-ghost:hover {
     background: #fff;
     border-color: #fff;
     color: var(--color-ink);
   }
+  /* The full-width card button, like the reference's "Explore Retreat". */
+  .btn-card {
+    width: 100%;
+    justify-content: space-between;
+    background: var(--color-surface-2);
+    color: #fff;
+    padding-inline: 1.25rem;
+  }
+  .btn-card:hover {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
 
-  /* Underlined text link that thickens on hover. */
   .link {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -185,5 +200,35 @@
   }
   .link:hover {
     text-decoration-thickness: 2px;
+  }
+
+  /* Gap below the fixed header, for pages that do not open with a full-screen photo. */
+  .page-top {
+    padding-top: 9rem;
+  }
+}
+
+/* Fade up once on entering the screen (ScrollEffects adds .is-visible). */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 900ms var(--ease-brand),
+      transform 900ms var(--ease-brand);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The hero photo settles from a slight zoom on load. */
+  .hero-photo {
+    animation: hero-settle 2400ms var(--ease-brand) both;
+  }
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.08);
+    }
   }
 }

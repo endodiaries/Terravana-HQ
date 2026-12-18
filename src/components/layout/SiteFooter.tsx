@@ -1,70 +1,79 @@
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, MailIcon, WhatsAppIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
 import { Logo } from "@/components/layout/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
+import { PHOTOS } from "@/lib/photos";
 import { FOOTER_NAV, PLAN_TRIP_HREF, SITE, whatsappLink } from "@/lib/site";
 
-/** Night footer: a closing invitation, then the logo, links, contact details and social links. */
+const BIG_LINKS = [
+  { label: "Services", href: "/services" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "Packages", href: "/packages" },
+  { label: "Contact", href: "/contact" },
+];
+
+/** Footer in the reference's style: a wide photo with the closing invitation, then big "+" links. */
 export function SiteFooter() {
   return (
-    <footer className="bg-night text-white">
-      <div className="container-site border-b border-white/10 py-16 md:py-24">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-6xl">
-              Ready to start your <span className="accent text-sun">journey</span>?
-            </h2>
-            <p className="mt-5 max-w-xl text-lg text-white/70">
-              Tell us your vision, and we&rsquo;ll curate an experience that exceeds your expectations.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href={PLAN_TRIP_HREF} className="btn btn-primary">
-              Plan Your Trip
-              <ArrowRightIcon className="size-4" />
-            </Link>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light">
-              Speak to an Expert
-            </a>
+    <footer className="border-t border-line">
+      <div className="container-site pt-16 md:pt-28">
+        <div className="relative isolate overflow-hidden">
+          <Image
+            src={PHOTOS.footer}
+            alt=""
+            sizes="(min-width: 1440px) 1360px, 100vw"
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
+          <div className="flex min-h-[26rem] flex-col justify-end gap-8 p-6 md:min-h-[22rem] md:flex-row md:items-end md:justify-between md:p-10">
+            <div className="max-w-xl">
+              <h2 className="h-lg">Ready to start your journey?</h2>
+              <p className="mt-4 text-lg text-white/80">
+                Tell us your vision, and we&rsquo;ll curate an experience that exceeds your expectations.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href={PLAN_TRIP_HREF} className="btn btn-sun">
+                Plan Your Trip
+                <ArrowRightIcon className="size-4" />
+              </Link>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                Speak to an Expert
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="container-site grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div className="col-span-2 lg:col-span-1">
-          <Logo tone="light" className="h-8 w-auto" />
-          <p className="mt-5 max-w-xs text-[0.9375rem] text-white/60">{SITE.description}</p>
-          <SocialLinks className="-ml-3 mt-5 flex" />
+      <div className="container-site grid gap-12 py-16 md:grid-cols-[1fr_1.2fr_1fr] md:py-20">
+        <div>
+          <Logo tone="light" className="h-7 w-auto" />
+          <p className="mt-5 max-w-xs text-[0.9375rem] text-soft">{SITE.description}</p>
+          <SocialLinks className="-ml-3 mt-4 flex" />
         </div>
 
-        {FOOTER_NAV.map((group) => (
-          <nav key={group.title} aria-label={group.title}>
-            <h2 className="text-sm font-semibold tracking-normal text-white/50">{group.title}</h2>
-            <ul className="mt-3">
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex min-h-11 items-center text-[0.9375rem] text-white/85 transition-colors hover:text-sun"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        <nav aria-label="Footer">
+          <ul>
+            {BIG_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="group inline-flex items-baseline text-[clamp(2.25rem,4.2vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.05em] transition-colors hover:text-sun"
+                >
+                  <span className="text-faint transition-colors group-hover:text-sun">+</span>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <div className="col-span-2 lg:col-span-1">
-          <h2 className="text-sm font-semibold tracking-normal text-white/50">Get in touch</h2>
-          <ul className="mt-3 space-y-1 text-[0.9375rem]">
+        <div className="space-y-8">
+          <ul className="space-y-1 text-lg font-medium tracking-tight">
             <li>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="inline-flex min-h-11 items-center gap-2.5 text-white/85 transition-colors hover:text-sun"
-              >
-                <MailIcon className="size-4.5" />
+              <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center hover:text-sun">
                 {SITE.email}
               </a>
             </li>
@@ -73,33 +82,51 @@ export function SiteFooter() {
                 href={whatsappLink("Hello Terravana, I have a question.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2.5 text-white/85 transition-colors hover:text-sun"
+                className="inline-flex min-h-11 items-center hover:text-sun"
               >
-                <WhatsAppIcon className="size-4.5" />
-                {SITE.whatsappDisplay}
+                WhatsApp {SITE.whatsappDisplay}
               </a>
             </li>
-            <li className="pt-1 text-white/50">{SITE.hours}</li>
+            <li className="text-[0.9375rem] font-normal text-soft">{SITE.hours}</li>
           </ul>
+
+          <div className="grid grid-cols-2 gap-6">
+            {FOOTER_NAV.map((group) => (
+              <div key={group.title}>
+                <h2 className="text-sm font-medium tracking-tight text-faint">{group.title}</h2>
+                <ul className="mt-2">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="inline-flex min-h-11 items-center text-[0.9375rem] text-soft hover:text-white">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="container-site flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          &copy; <CopyrightYear /> {SITE.legalName}. All rights reserved.
-        </p>
-        <ul className="flex gap-6">
-          <li>
-            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
-              Privacy policy
-            </Link>
-          </li>
-          <li>
-            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">
-              Terms
-            </Link>
-          </li>
-        </ul>
+      <div className="border-t border-line">
+        <div className="container-site flex flex-col gap-2 pt-5 pb-24 text-sm text-faint sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-5 lg:pr-28">
+          <p>
+            &copy; <CopyrightYear /> {SITE.legalName}. All rights reserved.
+          </p>
+          <ul className="flex gap-6">
+            <li>
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
+                Privacy policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">
+                Terms
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   );
