@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowRightIcon, ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/icons";
+import { ChevronDownIcon, CloseIcon, MenuIcon, SparkIcon } from "@/components/icons";
 import { Logo } from "@/components/layout/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { MAIN_NAV, PLAN_TRIP_HREF, SITE, type NavItem } from "@/lib/site";
@@ -56,7 +56,7 @@ export function SiteHeader() {
             className="group hidden items-center gap-2 px-6 text-[0.9375rem] font-semibold tracking-tight transition-colors hover:text-sun sm:flex lg:px-10"
           >
             Plan Your Trip
-            <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <SparkIcon className="size-4 transition-transform duration-300 group-hover:rotate-45" />
           </Link>
           <button
             type="button"
