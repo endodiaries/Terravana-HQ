@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowRightIcon } from "@/components/icons";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { Cells, Section } from "@/components/page/Cells";
@@ -48,7 +48,6 @@ export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
 
 async function ServiceContent({ params }: { params: PageProps<"/services/[slug]">["params"] }) {
   const { slug } = await params;
-  if (slug === "visa-processing") permanentRedirect("/visa-services");
   if (!(SLUGS as readonly string[]).includes(slug)) notFound();
 
   const [service, main, packages] = await Promise.all([getService(slug), getServices("main"), getPackages()]);

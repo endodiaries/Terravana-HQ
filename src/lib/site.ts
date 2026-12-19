@@ -3,6 +3,9 @@
  * (terravanahq.com) or the owner's decisions of 18 Dec 2026. In phase 8 these move to Admin.
  */
 
+/** The public address, without a trailing slash. Set NEXT_PUBLIC_SITE_URL once the domain points here. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://terravanahq.com").replace(/\/$/, "");
+
 export const SITE = {
   name: "Terravana",
   legalName: "Terravana Lifestyle Limited",

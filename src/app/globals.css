@@ -237,3 +237,8 @@
 body:has(.admin-shell) .shop-chrome {
   display: none;
 }
+
+/* Phones: the cookie notice spans the screen, so the WhatsApp button waits until a choice is made. */
+@media (max-width: 639px) {
+  body:has(section[aria-labelledby="cookie-title"]) aside[aria-label="Chat on WhatsApp"] { display: none; }
+}

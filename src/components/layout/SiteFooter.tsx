@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/analytics/Analytics";
 import { ArrowRightIcon } from "@/components/icons";
 import { Logo } from "@/components/layout/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
@@ -130,10 +131,9 @@ export async function SiteFooter() {
                 Privacy policy
               </Link>
             </li>
+            {/* Terms of service come back once the owner sends them (never written for them). */}
             <li>
-              <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">
-                Terms
-              </Link>
+              <CookieSettingsButton className="inline-flex min-h-11 items-center hover:text-white" />
             </li>
           </ul>
         </div>

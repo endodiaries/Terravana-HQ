@@ -48,7 +48,7 @@ export function ScrollEffects() {
             const words = splitWords(p);
             gsap.fromTo(
               words,
-              { opacity: 0.28 },
+              { opacity: 0.5 },
               {
                 opacity: 1,
                 ease: "none",
