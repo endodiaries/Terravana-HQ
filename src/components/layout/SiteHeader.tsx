@@ -260,6 +260,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
 
         <Link href={PLAN_TRIP_HREF} onClick={onClose} className="btn btn-sun mt-8 w-full">
           Plan Your Trip
+          <SparkIcon className="size-4" />
         </Link>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-[0.9375rem] text-soft">
