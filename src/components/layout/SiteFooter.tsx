@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/analytics/Analytics";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Logo } from "@/components/layout/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { getPosts, getTestimonials } from "@/lib/content";
@@ -48,7 +48,7 @@ export async function SiteFooter() {
             <div className="flex flex-wrap gap-3">
               <Link href={PLAN_TRIP_HREF} className="btn btn-sun">
                 Plan Your Trip
-                <ArrowRightIcon className="size-4" />
+                <SparkIcon className="size-4" />
               </Link>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                 Speak to an Expert

@@ -140,7 +140,7 @@ export function PlusIcon(props: IconProps) {
   );
 }
 
-/** Four-point spark, from Boxicons v4.0.0 (free licence, https://docs.boxicons.com/free). Used on the hero and header Plan Your Trip. */
+/** Four-point spark, from Boxicons v4.0.0 (free licence, https://docs.boxicons.com/free). Used on the Plan Your Trip buttons (hero, header, footer). */
 export function SparkIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
