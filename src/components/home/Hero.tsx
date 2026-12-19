@@ -22,7 +22,7 @@ export function Hero() {
       <div className="container-site flex flex-1 flex-col items-center justify-end pt-28 pb-[16svh] text-center">
         <h1>
           <span className="display block">Travel</span>
-          <span className="relative z-10 mx-auto mt-4 block max-w-[40ch] text-[clamp(1.5rem,2.7vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.05em] text-balance">
+          <span className="relative z-10 mx-auto mt-4 block max-w-[42ch] text-[clamp(1.125rem,1.9vw,1.75rem)] leading-[1.18] font-semibold tracking-[-0.05em] text-balance">
             made easy. From visa advisory to curated experiences, we handle your entire journey.
           </span>
         </h1>
