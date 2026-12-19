@@ -1,11 +1,12 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
+import { imgProps, type Photo } from "@/lib/photo";
 
 export type PhotoCard = {
   title: string;
   text: string;
-  photo?: { src: StaticImageData; alt: string };
+  photo?: Photo;
   href?: string;
   linkLabel?: string;
 };
@@ -20,9 +21,8 @@ export function PhotoCards({ items, headingLevel = "h3" }: { items: PhotoCard[];
           {item.photo ? (
             <div className="aspect-[4/5] overflow-hidden">
               <Image
-                src={item.photo.src}
+                {...imgProps(item.photo, 1000, 1250)}
                 alt={item.photo.alt}
-                placeholder="blur"
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="size-full object-cover"
               />

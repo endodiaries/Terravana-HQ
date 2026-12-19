@@ -232,3 +232,8 @@
     }
   }
 }
+
+/* The admin has its own calm layout: the site's header, footer and WhatsApp button are hidden. */
+body:has(.admin-shell) .shop-chrome {
+  display: none;
+}

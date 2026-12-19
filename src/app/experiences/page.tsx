@@ -5,7 +5,7 @@ import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
 import { PhotoCards } from "@/components/page/PhotoCards";
 import { getExperiences } from "@/lib/content";
-import { EXPERIENCE_PHOTOS } from "@/lib/photos";
+import { experiencePhoto } from "@/lib/photo";
 import { PLAN_TRIP_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -44,7 +44,7 @@ export default async function ExperiencesPage() {
         items={experiences.map((e) => ({
           title: e.name,
           text: e.summary,
-          photo: EXPERIENCE_PHOTOS[e.slug],
+          photo: experiencePhoto(e),
           href: `/contact?service=travel-planning&interest=${encodeURIComponent(e.name)}`,
           linkLabel: "Plan this experience",
         }))}

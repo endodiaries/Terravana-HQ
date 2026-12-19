@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlusIcon } from "@/components/icons";
 import type { Experience } from "@/lib/content";
-import { EXPERIENCE_PHOTOS } from "@/lib/photos";
+import { experiencePhoto, imgProps } from "@/lib/photo";
 
 /** The old site's "Why Terravana", word for word. */
 const REASONS = [
@@ -14,20 +14,19 @@ const REASONS = [
 
 /** Photo cells of experiences on the left, the reasons on the right, like the reference's team section. */
 export function WhyTerravana({ experiences }: { experiences: Experience[] }) {
-  const shown = experiences.filter((e) => EXPERIENCE_PHOTOS[e.slug]).slice(0, 4);
+  const shown = experiences.filter((e) => experiencePhoto(e)).slice(0, 4);
   return (
     <section aria-labelledby="why-terravana" className="mt-24 border-t border-line md:mt-36">
       <div className="mx-auto grid max-w-[90rem] lg:grid-cols-2">
         <ul className="order-2 grid grid-cols-2 border-line lg:order-1 lg:border-r">
           {shown.map((e) => {
-            const photo = EXPERIENCE_PHOTOS[e.slug];
+            const photo = experiencePhoto(e, 800, 800)!;
             return (
               <li key={e.id} className="border-b border-line p-2 odd:border-r sm:p-4 lg:p-10" data-reveal>
                 <Link href="/experiences" className="group relative block aspect-square overflow-hidden">
                   <Image
-                    src={photo.src}
+                    {...imgProps(photo, 800, 800)}
                     alt={photo.alt}
-                    placeholder="blur"
                     sizes="(min-width: 1024px) 22vw, 50vw"
                     className="size-full object-cover transition-transform duration-700 ease-brand group-hover:scale-105"
                   />

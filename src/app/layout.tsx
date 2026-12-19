@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -45,19 +46,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-full bg-sun px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="shop-chrome sr-only z-50 rounded-full bg-sun px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>
-        <SiteHeader />
+        <div className="shop-chrome">
+          {/* The header reads the address; on pages whose address is only known on request (the admin) it streams in. */}
+          <Suspense fallback={null}>
+            <SiteHeader />
+          </Suspense>
+        </div>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <SiteFooter />
-        <aside aria-label="Chat on WhatsApp">
-          <WhatsAppButton />
-        </aside>
-        <ScrollEffects />
+        <div className="shop-chrome">
+          <SiteFooter />
+          <aside aria-label="Chat on WhatsApp">
+            <WhatsAppButton />
+          </aside>
+        </div>
+        <Suspense fallback={null}>
+          <ScrollEffects />
+        </Suspense>
       </body>
     </html>
   );

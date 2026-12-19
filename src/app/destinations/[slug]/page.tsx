@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { highlights, planHref } from "@/components/home/DestinationsGrid";
 import { ArrowRightIcon } from "@/components/icons";
@@ -9,7 +10,8 @@ import { Cells, Section } from "@/components/page/Cells";
 import { DestinationApproach } from "@/components/page/DestinationApproach";
 import { getDestination, getDestinations, getExperiences } from "@/lib/content";
 import { formatStartingPrice } from "@/lib/format";
-import { DESTINATION_PHOTOS } from "@/lib/photos";
+import { cloudinaryUrl } from "@/lib/cloudinary";
+import { destinationPhoto, imgProps } from "@/lib/photo";
 import { whatsappLink } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -29,12 +31,22 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
   };
 }
 
-export default async function DestinationPage({ params }: PageProps<"/destinations/[slug]">) {
+/** Streams in, so the page can be rebuilt with fresh content right after an edit in the admin. */
+export default function DestinationPage({ params }: PageProps<"/destinations/[slug]">) {
+  return (
+    <Suspense fallback={<div className="container-site page-top min-h-dvh" aria-hidden="true" />}>
+      <DestinationContent params={params} />
+    </Suspense>
+  );
+}
+
+async function DestinationContent({ params }: { params: PageProps<"/destinations/[slug]">["params"] }) {
   const { slug } = await params;
   const [d, all, experiences] = await Promise.all([getDestination(slug), getDestinations(), getExperiences()]);
   if (!d) notFound();
 
-  const photo = DESTINATION_PHOTOS[d.slug];
+  const photo = destinationPhoto(d, 2000, 857);
+  const gallery = d.gallery_public_ids.map((id) => cloudinaryUrl(id, { width: 1200, height: 900 })).filter((u): u is string => Boolean(u));
   const others = all.filter((o) => o.slug !== d.slug);
   const plan = planHref(d.name);
 
@@ -78,10 +90,9 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
         <div className="container-site">
           <div className="aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
             <Image
-              src={photo.src}
+              {...imgProps(photo, 2000, 857)}
               alt={photo.alt}
               priority
-              placeholder="blur"
               sizes="(min-width: 1440px) 1360px, 100vw"
               className="hero-photo size-full object-cover"
             />
@@ -92,6 +103,18 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
       <Section id="expect" label="What to expect" title={`${d.name}, curated by Terravana`} intro={d.description || undefined}>
         <Cells cols={3} numbered items={highlights(d.summary).map((h) => ({ title: h }))} />
       </Section>
+
+      {gallery.length ? (
+        <Section id="gallery" label="Gallery" title={`${d.name} in pictures`}>
+          <ul className="container-site grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4">
+            {gallery.map((src, i) => (
+              <li key={src} className="aspect-[4/3] overflow-hidden" data-reveal>
+                <Image src={src} alt={`${d.name}, photo ${i + 1} of ${gallery.length}`} width={1200} height={900} sizes="(min-width: 768px) 30vw, 50vw" className="size-full object-cover" />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       <Section
         id="ways"
@@ -115,16 +138,15 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
       <Section id="other-destinations" label="Keep exploring" title="Other destinations">
         <ul className="container-site grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-5">
           {others.map((o) => {
-            const p = DESTINATION_PHOTOS[o.slug];
+            const p = destinationPhoto(o, 600, 750);
             return (
               <li key={o.id} data-reveal>
                 <Link href={`/destinations/${o.slug}`} className="group block">
                   {p ? (
                     <div className="aspect-[4/5] overflow-hidden">
                       <Image
-                        src={p.src}
+                        {...imgProps(p, 600, 750)}
                         alt=""
-                        placeholder="blur"
                         sizes="(min-width: 1280px) 18vw, (min-width: 768px) 30vw, 50vw"
                         className="size-full object-cover transition-transform duration-700 ease-(--ease-brand) group-hover:scale-[1.03]"
                       />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import type { Destination } from "@/lib/content";
 import { formatStartingPrice } from "@/lib/format";
-import { DESTINATION_PHOTOS } from "@/lib/photos";
+import { destinationPhoto, imgProps } from "@/lib/photo";
 
 export function planHref(name: string) {
   return `/contact?service=travel-planning&destination=${encodeURIComponent(name)}`;
@@ -46,7 +46,7 @@ export function DestinationsGrid({
 
       <ul className={`grid border-t border-line lg:grid-cols-2 ${intro ? "mt-12 md:mt-16" : ""}`}>
         {destinations.map((d) => {
-          const photo = DESTINATION_PHOTOS[d.slug];
+          const photo = destinationPhoto(d, 900, 960);
           return (
             <li key={d.id} className="border-b border-line lg:odd:border-r" data-reveal>
               <article className="grid gap-5 p-4 sm:grid-cols-2 sm:grid-rows-[auto_1fr_auto] sm:gap-x-6 md:p-6 lg:gap-x-10 lg:p-10">
@@ -65,9 +65,8 @@ export function DestinationsGrid({
                 {photo ? (
                   <div className="aspect-[15/16] overflow-hidden sm:col-start-2 sm:row-span-3 sm:row-start-1">
                     <Image
-                      src={photo.src}
+                      {...imgProps(photo, 900, 960)}
                       alt={photo.alt}
-                      placeholder="blur"
                       sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
                       className="size-full object-cover"
                     />

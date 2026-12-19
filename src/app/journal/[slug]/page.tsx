@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowRightIcon } from "@/components/icons";
 import { Breadcrumbs } from "@/components/page/Breadcrumbs";
 import { Section } from "@/components/page/Cells";
@@ -63,7 +64,19 @@ function ArticleBlock({ block }: { block: Block }) {
   }
 }
 
-export default async function ArticlePage({ params }: PageProps<"/journal/[slug]">) {
+/**
+ * Articles published after the site was built have addresses it did not know then, so the
+ * article streams in when it is first visited (and is cached from then on).
+ */
+export default function ArticlePage({ params }: PageProps<"/journal/[slug]">) {
+  return (
+    <Suspense fallback={<div className="container-site page-top min-h-dvh" aria-hidden="true" />}>
+      <Article params={params} />
+    </Suspense>
+  );
+}
+
+async function Article({ params }: { params: PageProps<"/journal/[slug]">["params"] }) {
   const { slug } = await params;
   const [post, all] = await Promise.all([getPost(slug), getPosts()]);
   if (!post) notFound();

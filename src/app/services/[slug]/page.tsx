@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRightIcon } from "@/components/icons";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
@@ -36,7 +37,16 @@ const NEXT_STEPS = [
   { title: "Collaboration", text: "Once you're ready, we begin the collaborative process of curating your journey." },
 ];
 
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+/** Streams in, so the page can be rebuilt with fresh content right after an edit in the admin. */
+export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
+  return (
+    <Suspense fallback={<div className="container-site page-top min-h-dvh" aria-hidden="true" />}>
+      <ServiceContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceContent({ params }: { params: PageProps<"/services/[slug]">["params"] }) {
   const { slug } = await params;
   if (slug === "visa-processing") permanentRedirect("/visa-services");
   if (!(SLUGS as readonly string[]).includes(slug)) notFound();
