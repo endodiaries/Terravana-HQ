@@ -139,3 +139,12 @@ export function PlusIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** Four-point spark, from Boxicons v4.0.0 (free licence, https://docs.boxicons.com/free). Used on the hero button. */
+export function SparkIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+      <path d="m21.45 11.11-5.7-2.85-2.85-5.7c-.34-.68-1.45-.68-1.79 0l-2.85 5.7-5.7 2.85c-.34.17-.55.52-.55.89s.21.73.55.89l5.7 2.85 2.85 5.7c.17.34.52.55.89.55s.73-.21.89-.55l2.85-5.7 5.7-2.85c.34-.17.55-.52.55-.89s-.21-.73-.55-.89Z" />
+    </svg>
+  );
+}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { HERO_FOREGROUND, PHOTOS } from "@/lib/photos";
 import { PLAN_TRIP_HREF } from "@/lib/site";
 
@@ -40,7 +40,7 @@ export function Hero() {
         <div className="relative z-10 mt-8 flex w-full justify-center sm:w-auto">
           <Link href={PLAN_TRIP_HREF} className="btn btn-sun w-full sm:w-auto">
             Plan Your Trip
-            <ArrowRightIcon className="size-4" />
+            <SparkIcon className="size-4" />
           </Link>
         </div>
       </div>
