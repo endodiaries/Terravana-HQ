@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { Logo } from "@/components/layout/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
+import { getPosts, getTestimonials } from "@/lib/content";
 import { PHOTOS } from "@/lib/photos";
 import { FOOTER_NAV, PLAN_TRIP_HREF, SITE, whatsappLink } from "@/lib/site";
 
@@ -15,7 +16,16 @@ const BIG_LINKS = [
 ];
 
 /** Footer in the reference's style: a wide photo with the closing invitation, then big "+" links. */
-export function SiteFooter() {
+export async function SiteFooter() {
+  // Client stories and the journal join the Company links once something real is published.
+  const [stories, posts] = await Promise.all([getTestimonials(), getPosts(1)]);
+  const extra = [
+    ...(stories.length ? [{ label: "Client stories", href: "/stories" }] : []),
+    ...(posts.length ? [{ label: "Journal", href: "/journal" }] : []),
+  ];
+  const groups = FOOTER_NAV.map((g) =>
+    g.title === "Company" && extra.length ? { ...g, links: [...g.links.slice(0, -1), ...extra, ...g.links.slice(-1)] } : g,
+  );
   return (
     <footer className="border-t border-line">
       <div className="container-site pt-16 md:pt-28">
@@ -91,7 +101,7 @@ export function SiteFooter() {
           </ul>
 
           <div className="grid grid-cols-2 gap-6">
-            {FOOTER_NAV.map((group) => (
+            {groups.map((group) => (
               <div key={group.title}>
                 <h2 className="text-sm font-medium tracking-tight text-faint">{group.title}</h2>
                 <ul className="mt-2">

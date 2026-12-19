@@ -120,3 +120,12 @@ export async function getPosts(limit?: number): Promise<Post[]> {
   if (error) fail("articles", error.message);
   return data;
 }
+
+export async function getPost(slug: string): Promise<Post | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CONTENT_TAGS.posts);
+  const { data, error } = await createPublicClient().from("posts").select("*").eq("slug", slug).maybeSingle();
+  if (error) fail("the article", error.message);
+  return data;
+}

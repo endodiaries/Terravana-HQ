@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // Photos uploaded in the admin are served by Cloudinary (phase 8).
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
