@@ -94,7 +94,11 @@ export function Section({
           <h2 id={id} className="h-lg max-w-[20ch]" data-type>
             <Typed>{title}</Typed>
           </h2>
-          {intro ? <p className="mt-5 max-w-[48ch] text-lg text-soft">{intro}</p> : null}
+          {intro ? (
+            <p className="mt-5 max-w-[48ch] text-lg text-soft type-after [--type-step:12ms]" data-type>
+              <Typed>{intro}</Typed>
+            </p>
+          ) : null}
         </div>
       </div>
       <div className="mt-12 md:mt-16">{children}</div>

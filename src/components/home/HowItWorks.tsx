@@ -26,8 +26,8 @@ export function HowItWorks({
         <h2 id="how-it-works" className="h-xl" data-type>
           <Typed>{title}</Typed>
         </h2>
-        <p className="max-w-[40ch] text-lg text-soft">
-          Simple. Visual. Calm. Remove friction from your travel planning.
+        <p className="max-w-[40ch] text-lg text-soft type-after [--type-step:14ms]" data-type>
+          <Typed>Simple. Visual. Calm. Remove friction from your travel planning.</Typed>
         </p>
       </div>
 

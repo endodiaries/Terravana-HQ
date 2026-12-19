@@ -55,18 +55,18 @@ export default function AboutPage() {
             <h2 id="mission" className="h-lg" data-type>
               <Typed>Lifestyle over tourism</Typed>
             </h2>
-            <p className="mt-10 max-w-[30ch] text-[clamp(1.5rem,2.6vw,2.5rem)] leading-[1.2] font-medium tracking-[-0.035em]" data-words>
-              We handle the full journey, from visa advisory and documentation support to travel planning, accommodation,
-              flights, and on-ground concierge services.
+            <p className="mt-10 max-w-[30ch] text-[clamp(1.5rem,2.6vw,2.5rem)] leading-[1.2] font-medium tracking-[-0.035em] type-after [--type-step:12ms]" data-type data-words>
+              <Typed>We handle the full journey, from visa advisory and documentation support to travel planning, accommodation,
+              flights, and on-ground concierge services.</Typed>
             </p>
             <div className="mt-10 grid max-w-[60rem] gap-6 text-soft md:grid-cols-2">
-              <p>
-                Our approach goes beyond bookings. We design experiences that balance comfort, culture, and purpose,
-                tailored to each client&apos;s needs.
+              <p className="[--type-start:1800ms] [--type-step:10ms]" data-type>
+                <Typed>Our approach goes beyond bookings. We design experiences that balance comfort, culture, and purpose,
+                tailored to each client&apos;s needs.</Typed>
               </p>
-              <p>
-                At our core, Terravana stands for quality, attention to detail, and calm professionalism. We do not push
-                mass tourism or one-size-fits-all packages.
+              <p className="[--type-start:1800ms] [--type-step:10ms]" data-type>
+                <Typed>At our core, Terravana stands for quality, attention to detail, and calm professionalism. We do not push
+                mass tourism or one-size-fits-all packages.</Typed>
               </p>
             </div>
           </div>

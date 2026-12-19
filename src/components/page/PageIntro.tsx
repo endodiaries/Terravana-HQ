@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/page/Breadcrumbs";
+import { Typed } from "@/components/motion/Typed";
 
 /**
  * The opening of an inner page, in the reference's layout: breadcrumbs, then a small label on the
@@ -25,7 +26,11 @@ export function PageIntro({
         <p className="section-label lg:pt-4">{label}</p>
         <div>
           <h1 className="h-xl max-w-[18ch]">{title}</h1>
-          {intro ? <p className="lead mt-6 max-w-[44ch] text-soft">{intro}</p> : null}
+          {intro ? (
+            <p className="lead mt-6 max-w-[44ch] text-soft [--type-start:300ms] [--type-step:12ms]" data-type>
+              <Typed>{intro}</Typed>
+            </p>
+          ) : null}
           {children ? <div className="mt-10 flex flex-wrap gap-3">{children}</div> : null}
         </div>
       </div>

@@ -49,7 +49,7 @@ export function WhyTerravana({ experiences }: { experiences: Experience[] }) {
           <h2 id="why-terravana" className="h-xl mt-6 max-w-[14ch]" data-type>
             <Typed>Built on trust, driven by intention</Typed>
           </h2>
-          <p className="mt-6 text-lg text-soft">What separates Terravana from mass tourism.</p>
+          <p className="mt-6 text-lg text-soft type-after [--type-step:14ms]" data-type><Typed>What separates Terravana from mass tourism.</Typed></p>
 
           <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-auto lg:pt-16">
             {REASONS.map((r) => (

@@ -42,8 +42,8 @@ export async function SiteFooter() {
           <div className="flex min-h-[26rem] flex-col justify-end gap-8 p-6 md:min-h-[22rem] md:flex-row md:items-end md:justify-between md:p-10">
             <div className="max-w-xl">
               <h2 className="h-lg" data-type><Typed>Ready to start your journey?</Typed></h2>
-              <p className="mt-4 text-lg text-white/80">
-                Tell us your vision, and we&rsquo;ll curate an experience that exceeds your expectations.
+              <p className="mt-4 text-lg text-white/80 [--type-start:800ms] [--type-step:14ms]" data-type>
+                <Typed>Tell us your vision, and we&rsquo;ll curate an experience that exceeds your expectations.</Typed>
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

@@ -38,9 +38,9 @@ export function DestinationsGrid({
           <h2 id="destinations" className="h-xl" data-type>
             <Typed>Destinations</Typed>
           </h2>
-          <p className="max-w-[44ch] text-lg text-soft">
-            Curated destinations across Africa, Europe, Middle East, and beyond. Inspiration and exploration: discover
-            where we curate exceptional travel experiences.
+          <p className="max-w-[44ch] text-lg text-soft [--type-start:500ms] [--type-step:10ms]" data-type>
+            <Typed>Curated destinations across Africa, Europe, Middle East, and beyond. Inspiration and exploration: discover
+            where we curate exceptional travel experiences.</Typed>
           </p>
         </div>
       ) : null}

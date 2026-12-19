@@ -29,8 +29,8 @@ export function PackagesBand({ packages }: { packages: Package[] }) {
 
       <div className="mt-20 grid border-t border-white/20 md:mt-40 md:grid-cols-2 xl:grid-cols-4">
         <div className="border-b border-white/20 p-4 md:p-6 lg:p-10 xl:border-b-0" data-reveal>
-          <p className="lead max-w-[24ch]">
-            Combine visa services with complete travel planning for a seamless experience.
+          <p className="lead max-w-[24ch] [--type-start:300ms] [--type-step:14ms]" data-type>
+            <Typed>Combine visa services with complete travel planning for a seamless experience.</Typed>
           </p>
           <Link href="/packages" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight hover:text-sun">
             View all packages
