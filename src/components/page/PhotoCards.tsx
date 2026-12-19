@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { imgProps, type Photo } from "@/lib/photo";
 
 export type PhotoCard = {
@@ -37,7 +37,7 @@ export function PhotoCards({ items, headingLevel = "h3" }: { items: PhotoCard[];
             >
               {item.linkLabel ?? "Learn more"}
               <span className="sr-only">: {item.title}</span>
-              <ArrowRightIcon className="size-4" />
+              <SparkIcon className="size-4" />
             </Link>
           ) : null}
         </li>

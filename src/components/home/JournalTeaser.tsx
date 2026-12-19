@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SectionIntro } from "@/components/home/SectionIntro";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { PostCards } from "@/components/stories/PostCards";
 import type { Post } from "@/lib/content";
 
@@ -16,7 +16,7 @@ export function JournalTeaser({ posts }: { posts: Post[] }) {
       <div className="container-site">
         <Link href="/journal" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight hover:text-sun">
           Read the journal
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
       </div>
     </section>

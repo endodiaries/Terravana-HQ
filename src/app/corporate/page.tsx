@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
 import { WidePhoto } from "@/components/page/WidePhoto";
@@ -70,7 +70,7 @@ export default function CorporatePage() {
       >
         <Link href={CORPORATE_HREF} className="btn btn-sun">
           Talk to us
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
       </PageIntro>
 

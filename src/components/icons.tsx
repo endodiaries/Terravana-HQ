@@ -60,13 +60,6 @@ export function ChevronDownIcon(props: IconProps) {
   );
 }
 
-export function ArrowRightIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}>
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 export function MailIcon(props: IconProps) {
   return (
@@ -140,7 +133,7 @@ export function PlusIcon(props: IconProps) {
   );
 }
 
-/** Four-point spark, from Boxicons v4.0.0 (free licence, https://docs.boxicons.com/free). Used on the Plan Your Trip buttons (hero, header, phone menu, footer). */
+/** Four-point spark, from Boxicons v4.0.0 (free licence, https://docs.boxicons.com/free). Used on every button and link that once had an arrow (owner, 19 Dec 2026). */
 export function SparkIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>

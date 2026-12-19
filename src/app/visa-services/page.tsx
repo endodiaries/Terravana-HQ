@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
 import { WidePhoto } from "@/components/page/WidePhoto";
@@ -44,7 +44,7 @@ export default async function VisaServicesPage() {
       >
         <Link href={START_APPLICATION_HREF} className="btn btn-sun">
           Start Your Application
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
         <a
           href={whatsappLink("Hello Terravana, I'd like help with a visa application.")}
@@ -91,7 +91,7 @@ export default async function VisaServicesPage() {
         <div className="container-site mt-10">
           <Link href="/packages" className="link inline-flex min-h-11 items-center gap-2 font-semibold">
             View all packages
-            <ArrowRightIcon className="size-4" />
+            <SparkIcon className="size-4" />
           </Link>
         </div>
       </Section>

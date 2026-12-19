@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
 import { whatsappLink } from "@/lib/site";
@@ -28,7 +28,7 @@ export default function ThanksPage() {
       >
         <Link href="/destinations" className="btn btn-sun">
           Explore destinations
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
         <a href={whatsappLink("Hello Terravana, I've just sent an enquiry.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
           Chat on WhatsApp

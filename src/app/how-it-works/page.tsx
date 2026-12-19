@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
@@ -50,7 +50,7 @@ export default function HowItWorksPage() {
       >
         <Link href={PLAN_TRIP_HREF} className="btn btn-sun">
           Begin Your Journey
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
       </PageIntro>
 

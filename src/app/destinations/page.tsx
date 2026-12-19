@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DestinationsGrid } from "@/components/home/DestinationsGrid";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { DestinationApproach } from "@/components/page/DestinationApproach";
 import { PageIntro } from "@/components/page/PageIntro";
 import { getDestinations } from "@/lib/content";
@@ -27,7 +27,7 @@ export default async function DestinationsPage() {
       >
         <Link href={PLAN_TRIP_HREF} className="btn btn-sun">
           Start Planning
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
       </PageIntro>
 

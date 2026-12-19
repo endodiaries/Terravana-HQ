@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 
 export type Cell = {
   title: string;
@@ -61,7 +61,7 @@ export function Cells({
               >
                 {item.linkLabel ?? "Learn more"}
                 <span className="sr-only">: {item.title}</span>
-                <ArrowRightIcon className="size-4" />
+                <SparkIcon className="size-4" />
               </Link>
             ) : null}
           </li>

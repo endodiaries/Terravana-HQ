@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
@@ -36,7 +36,7 @@ export default async function ServicesPage() {
       >
         <Link href={PLAN_TRIP_HREF} className="btn btn-sun">
           Plan Your Trip
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
         <Link href={START_APPLICATION_HREF} className="btn btn-ghost">
           Start Your Application

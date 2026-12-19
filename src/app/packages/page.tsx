@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
 import { getPackages, type Package } from "@/lib/content";
@@ -73,7 +73,7 @@ export default async function PackagesPage() {
         <div className="container-site">
           <Link href="/contact?service=custom" className="btn btn-sun">
             Start Your Custom Experience
-            <ArrowRightIcon className="size-4" />
+            <SparkIcon className="size-4" />
           </Link>
         </div>
       </Section>

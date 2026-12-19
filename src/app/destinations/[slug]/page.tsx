@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { highlights, planHref } from "@/components/home/DestinationsGrid";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Breadcrumbs } from "@/components/page/Breadcrumbs";
 import { Cells, Section } from "@/components/page/Cells";
 import { DestinationApproach } from "@/components/page/DestinationApproach";
@@ -71,7 +71,7 @@ async function DestinationContent({ params }: { params: PageProps<"/destinations
             <div className="mt-6 grid gap-3">
               <Link href={plan} className="btn btn-sun justify-center">
                 Plan this trip
-                <ArrowRightIcon className="size-4" />
+                <SparkIcon className="size-4" />
               </Link>
               <a
                 href={whatsappLink(`Hello Terravana, I'd like to plan a trip to ${d.name}.`)}

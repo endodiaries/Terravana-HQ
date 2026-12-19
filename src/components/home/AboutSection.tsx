@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { SectionIntro } from "@/components/home/SectionIntro";
 import type { Stat } from "@/lib/content";
 import { PHOTOS } from "@/lib/photos";
@@ -62,7 +62,7 @@ export function AboutSection({ stats }: { stats: Stat[] }) {
 
           <Link href="/about" className="btn btn-ghost mt-10 self-start">
             More about us
-            <ArrowRightIcon className="size-4" />
+            <SparkIcon className="size-4" />
           </Link>
         </div>
       </div>

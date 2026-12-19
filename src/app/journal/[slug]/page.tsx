@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Breadcrumbs } from "@/components/page/Breadcrumbs";
 import { Section } from "@/components/page/Cells";
 import { PostCards } from "@/components/stories/PostCards";
@@ -136,7 +136,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
               <p className="mt-3 text-soft">Tell us your vision. No pressure. Just clarity and confidence.</p>
               <Link href={visa ? START_APPLICATION_HREF : PLAN_TRIP_HREF} className="btn btn-sun mt-6">
                 {visa ? "Start Your Application" : "Plan Your Trip"}
-                <ArrowRightIcon className="size-4" />
+                <SparkIcon className="size-4" />
               </Link>
             </aside>
           </div>

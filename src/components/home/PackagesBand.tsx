@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import type { Package } from "@/lib/content";
 import { formatStartingPrice } from "@/lib/format";
 import { PHOTOS } from "@/lib/photos";
@@ -33,7 +33,7 @@ export function PackagesBand({ packages }: { packages: Package[] }) {
           </p>
           <Link href="/packages" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight hover:text-sun">
             View all packages
-            <ArrowRightIcon className="size-4" />
+            <SparkIcon className="size-4" />
           </Link>
         </div>
         {packages.map((p, i) => (
@@ -51,7 +51,7 @@ export function PackagesBand({ packages }: { packages: Package[] }) {
               >
                 Request a quote
                 <span className="sr-only"> for {p.name}</span>
-                <ArrowRightIcon className="size-4" />
+                <SparkIcon className="size-4" />
               </Link>
             </p>
           </div>

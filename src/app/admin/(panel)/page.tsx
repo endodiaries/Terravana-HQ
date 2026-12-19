@@ -50,8 +50,9 @@ export default async function OverviewPage() {
           <h2 id="latest" className="text-xl font-semibold tracking-tight">
             New enquiries
           </h2>
-          <Link href="/admin/enquiries" className="flex min-h-11 items-center text-[0.9375rem] text-soft hover:text-white">
-            All enquiries →
+          <Link href="/admin/enquiries" className="flex min-h-11 items-center gap-2 text-[0.9375rem] text-soft hover:text-white">
+            All enquiries
+            <span aria-hidden="true" className="size-3 spark" />
           </Link>
         </div>
         {latest.length ? (

@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { LIMITS, SERVICE_OPTIONS, prefillFrom, type EnquiryField, type EnquiryValues } from "@/lib/enquiry";
 import { sendEnquiry, type EnquiryState } from "./actions";
 
@@ -226,7 +226,7 @@ export function EnquiryForm({ prefill = {} }: { prefill?: Partial<EnquiryValues>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="submit" className="btn btn-sun disabled:opacity-70" disabled={pending}>
           {pending ? "Sending…" : "Send Message"}
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </button>
         <p className="text-sm text-faint">We reply by email or WhatsApp. We never share your details.</p>
       </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon, CurationIcon, ExecutionIcon, JourneyIcon, StrategyIcon, VisionIcon } from "@/components/icons";
+import { CurationIcon, ExecutionIcon, JourneyIcon, SparkIcon, StrategyIcon, VisionIcon } from "@/components/icons";
 
 /** The old site's five steps, word for word. */
 const STEPS = [
@@ -46,7 +46,7 @@ export function HowItWorks({
       {showLink ? (
         <Link href="/how-it-works" className="mt-12 inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight hover:text-sun">
           See the full process
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
       ) : null}
     </section>

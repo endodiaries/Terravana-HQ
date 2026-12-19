@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
 import { PhotoCards } from "@/components/page/PhotoCards";
@@ -41,7 +41,7 @@ export default function AboutPage() {
       >
         <Link href="/contact" className="btn btn-sun">
           Get in Touch
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
       </PageIntro>
 

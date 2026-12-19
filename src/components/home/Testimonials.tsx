@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SectionIntro } from "@/components/home/SectionIntro";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { StoryList } from "@/components/stories/StoryList";
 import type { Testimonial } from "@/lib/content";
 
@@ -17,7 +17,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         <div className="container-site">
           <Link href="/stories" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight hover:text-sun">
             Read every story
-            <ArrowRightIcon className="size-4" />
+            <SparkIcon className="size-4" />
           </Link>
         </div>
       ) : null}

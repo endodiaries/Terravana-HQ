@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { SectionIntro } from "@/components/home/SectionIntro";
 import type { Service } from "@/lib/content";
 import { SERVICE_PHOTOS } from "@/lib/photos";
@@ -62,7 +62,7 @@ export function ServicesGrid({
                 <p className="mt-5 text-[0.9375rem] text-soft">{service.summary}</p>
                 <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.9375rem] font-semibold tracking-tight transition-colors group-hover:text-sun">
                   Learn more
-                  <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <SparkIcon className="size-4 transition-transform duration-300 group-hover:rotate-45" />
                 </span>
               </Link>
             </li>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 
 /** Shown while a section has no real content yet: one line and one clear next step. */
 export function EmptyState({ text, href, label }: { text: string; href: string; label: string }) {
@@ -9,7 +9,7 @@ export function EmptyState({ text, href, label }: { text: string; href: string; 
         <p className="max-w-[44ch] text-lg text-soft">{text}</p>
         <Link href={href} className="btn btn-sun mt-8">
           {label}
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
       </div>
     </div>

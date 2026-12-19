@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { Cells, Section } from "@/components/page/Cells";
 import { PageIntro } from "@/components/page/PageIntro";
@@ -68,7 +68,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
       >
         <Link href={enquiry} className="btn btn-sun">
           Get started
-          <ArrowRightIcon className="size-4" />
+          <SparkIcon className="size-4" />
         </Link>
         <a
           href={whatsappLink(`Hello Terravana, I'd like help with ${service.title.toLowerCase()}.`)}
@@ -93,7 +93,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
         <div className="container-site mt-10">
           <Link href={enquiry} className="btn btn-sun">
             Send your request
-            <ArrowRightIcon className="size-4" />
+            <SparkIcon className="size-4" />
           </Link>
         </div>
       </Section>

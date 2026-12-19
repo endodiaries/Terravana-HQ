@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
+import { SparkIcon } from "@/components/icons";
 import type { Destination } from "@/lib/content";
 import { formatStartingPrice } from "@/lib/format";
 import { destinationPhoto, imgProps } from "@/lib/photo";
@@ -85,7 +85,7 @@ export function DestinationsGrid({
                 <Link href={planHref(d.name)} className="btn btn-card sm:col-start-1">
                   Plan this trip
                   <span className="sr-only"> to {d.name}</span>
-                  <ArrowRightIcon className="size-4" />
+                  <SparkIcon className="size-4" />
                 </Link>
               </article>
             </li>
