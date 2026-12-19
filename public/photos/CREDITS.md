@@ -27,4 +27,4 @@ Free-licence photos from Unsplash (unsplash.com/license: free for commercial use
 - family.jpg (1400x933): 2 women standing on beach during daytime. https://unsplash.com/photos/2-women-standing-on-beach-during-daytime-rpxndqJetU8
 - lobby.jpg (2400x1576): Elegant interior with a stunning outdoor view. https://unsplash.com/photos/elegant-interior-with-a-stunning-outdoor-view-2emvg3WMluM
 
-- hero-giraffes.webp: the giraffes cut out of hero.jpg (same photo and licence), with Cloudinary background removal.
+- hero-giraffes.webp: the two right-hand giraffes cut out of hero.jpg (same photo and licence), with Cloudinary background removal.

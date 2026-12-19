@@ -27,7 +27,7 @@ export function Hero() {
           </span>
         </h1>
 
-        {/* The giraffes, cut from the same photo, walk in front of the word (like the reference's hill). */}
+        {/* The two giraffes on the right, cut from the same photo, walk in front of the word (like the reference's hill). */}
         <Image
           src={HERO_FOREGROUND}
           alt=""
