@@ -16,7 +16,7 @@ export function SectionIntro({
     <div className="container-site grid gap-6 lg:grid-cols-[1fr_3fr] lg:gap-0" data-reveal>
       <p className="section-label lg:pt-3">{label}</p>
       <div>
-        <h2 id={id} className="h-xl max-w-[18ch]">
+        <h2 id={id} className="h-xl max-w-[18ch]" data-type>
           {title}
         </h2>
         {children}

@@ -261,3 +261,22 @@ body:has(.admin-shell) .shop-chrome {
 .hero-foreground {
   filter: brightness(0.82);
 }
+
+/* Typing effect for section headings ([data-type]): each letter slides in from the left in turn. */
+.type-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.type-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-0.35em);
+  transition:
+    opacity 450ms var(--ease-brand),
+    transform 450ms var(--ease-brand);
+  transition-delay: calc(var(--i) * 28ms);
+}
+.is-typed .type-char {
+  opacity: 1;
+  transform: none;
+}
