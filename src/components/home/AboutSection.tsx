@@ -27,7 +27,7 @@ export function AboutSection({ stats }: { stats: Stat[] }) {
         </div>
 
         <div className="flex flex-col lg:pl-6">
-          <p className="lead max-w-[30ch] text-[clamp(1.375rem,2.2vw,1.875rem)] [--type-step:14ms]" data-type>
+          <p className="lead max-w-[30ch] text-[clamp(1.375rem,2.2vw,1.875rem)] [--type-step:14ms]" data-type data-words>
             <Typed>We go beyond bookings to design journeys that balance comfort, culture, and purpose, tailored to each
             client&rsquo;s needs.</Typed>
           </p>

@@ -9,6 +9,7 @@ import { useEffect } from "react";
  * - [data-type] types its letters in from the left, once, when it enters the screen (owner, 19 Dec 2026).
  *   The letters are laid out by <Typed>; this only adds .is-typed.
  * - [data-words] lights its words from grey to white as it scrolls through, like the reference.
+ *   It works with [data-type] too: the text types in, then its words light up as it scrolls.
  *   GSAP and ScrollTrigger load only when such a paragraph exists, after the page is idle.
  * Parts of a page that stream in after it loads are picked up too (a MutationObserver), so nothing
  * stays hidden. Reduced motion: everything is shown at once and nothing moves.
@@ -19,6 +20,7 @@ export function ScrollEffects() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const seen = new WeakSet<Element>();
+    const lit = new WeakSet<Element>();
     let cancelled = false;
 
     const show = (el: Element) => {
@@ -58,7 +60,7 @@ export function ScrollEffects() {
         const ctx = gsap.context(() => {
           for (const p of paragraphs) {
             gsap.fromTo(
-              splitWords(p),
+              wordsOf(p),
               { opacity: 0.5 },
               {
                 opacity: 1,
@@ -83,8 +85,8 @@ export function ScrollEffects() {
         else observer.observe(el);
       }
       if (reduced) return;
-      const fresh = Array.from(document.querySelectorAll<HTMLElement>("[data-words]")).filter((p) => !seen.has(p));
-      fresh.forEach((p) => seen.add(p));
+      const fresh = Array.from(document.querySelectorAll<HTMLElement>("[data-words]")).filter((p) => !lit.has(p));
+      fresh.forEach((p) => lit.add(p));
       if (fresh.length) lightWords(fresh);
     };
 
@@ -109,6 +111,12 @@ export function ScrollEffects() {
   }, [pathname]);
 
   return null;
+}
+
+/** The words to light up: a typed paragraph already has them (<Typed>), plain text is split here. */
+function wordsOf(el: HTMLElement): HTMLElement[] {
+  const typed = Array.from(el.querySelectorAll<HTMLElement>(".type-word"));
+  return typed.length ? typed : splitWords(el);
 }
 
 /** Wraps each word of a plain-text paragraph in a span once. The words stay readable text. */
