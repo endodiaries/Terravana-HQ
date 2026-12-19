@@ -26,11 +26,11 @@ export function AboutSection({ stats }: { stats: Stat[] }) {
         </div>
 
         <div className="flex flex-col lg:pl-6">
-          <p className="lead max-w-[30ch] text-[clamp(1.375rem,2.2vw,1.875rem)]" data-words>
+          <p className="lead max-w-[30ch] text-[clamp(1.375rem,2.2vw,1.875rem)] [--type-step:14ms]" data-type>
             We go beyond bookings to design journeys that balance comfort, culture, and purpose, tailored to each
             client&rsquo;s needs.
           </p>
-          <p className="mt-6 max-w-[48ch] text-soft">
+          <p className="mt-6 max-w-[48ch] text-soft [--type-start:1500ms] [--type-step:10ms]" data-type>
             Every journey is thoughtfully planned, responsibly executed, and supported from start to finish. We stand for
             quality, attention to detail, and calm professionalism.
           </p>

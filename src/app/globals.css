@@ -274,7 +274,7 @@ body:has(.admin-shell) .shop-chrome {
   transition:
     opacity 450ms var(--ease-brand),
     transform 450ms var(--ease-brand);
-  transition-delay: calc(var(--type-start, 0ms) + var(--i) * 28ms);
+  transition-delay: calc(var(--type-start, 0ms) + var(--i) * var(--type-step, 28ms));
 }
 /* A line under a typed heading starts once the heading is nearly done. */
 .type-after {
