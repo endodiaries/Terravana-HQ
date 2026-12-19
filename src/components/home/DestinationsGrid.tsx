@@ -4,6 +4,7 @@ import { SparkIcon } from "@/components/icons";
 import type { Destination } from "@/lib/content";
 import { formatStartingPrice } from "@/lib/format";
 import { destinationPhoto, imgProps } from "@/lib/photo";
+import { Typed } from "@/components/motion/Typed";
 
 export function planHref(name: string) {
   return `/contact?service=travel-planning&destination=${encodeURIComponent(name)}`;
@@ -34,8 +35,8 @@ export function DestinationsGrid({
     <section aria-labelledby={intro ? "destinations" : undefined} aria-label={intro ? undefined : "Our destinations"} className={intro ? "pt-24 md:pt-36" : ""}>
       {intro ? (
         <div className="container-site grid gap-6 lg:grid-cols-2 lg:items-end" data-reveal>
-          <h2 id="destinations" className="h-xl">
-            Destinations
+          <h2 id="destinations" className="h-xl" data-type>
+            <Typed>Destinations</Typed>
           </h2>
           <p className="max-w-[44ch] text-lg text-soft">
             Curated destinations across Africa, Europe, Middle East, and beyond. Inspiration and exploration: discover

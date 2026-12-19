@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CurationIcon, ExecutionIcon, JourneyIcon, SparkIcon, StrategyIcon, VisionIcon } from "@/components/icons";
+import { Typed } from "@/components/motion/Typed";
 
 /** The old site's five steps, word for word. */
 const STEPS = [
@@ -22,8 +23,8 @@ export function HowItWorks({
   return (
     <section aria-labelledby="how-it-works" className="container-site pt-24 md:pt-36">
       <div className="grid gap-6 lg:grid-cols-2 lg:items-end" data-reveal>
-        <h2 id="how-it-works" className="h-xl">
-          {title}
+        <h2 id="how-it-works" className="h-xl" data-type>
+          <Typed>{title}</Typed>
         </h2>
         <p className="max-w-[40ch] text-lg text-soft">
           Simple. Visual. Calm. Remove friction from your travel planning.

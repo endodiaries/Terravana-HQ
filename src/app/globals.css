@@ -262,19 +262,28 @@ body:has(.admin-shell) .shop-chrome {
   filter: brightness(0.82);
 }
 
-/* Typing effect for section headings ([data-type]): each letter slides in from the left in turn. */
+/* Typing effect ([data-type] with <Typed>): each letter slides in from the left in turn.
+   Letters are hidden only when scripts run and motion is welcome, so the text always shows otherwise. */
 .type-word {
   display: inline-block;
   white-space: nowrap;
 }
 .type-char {
   display: inline-block;
-  opacity: 0;
-  transform: translateX(-0.35em);
-  transition:
-    opacity 450ms var(--ease-brand),
-    transform 450ms var(--ease-brand);
-  transition-delay: calc(var(--type-start, 0ms) + var(--i) * var(--type-step, 28ms));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .type-char {
+    opacity: 0;
+    transform: translateX(-0.35em);
+    transition:
+      opacity 450ms var(--ease-brand),
+      transform 450ms var(--ease-brand);
+    transition-delay: calc(var(--type-start, 0ms) + var(--i) * var(--type-step, 28ms));
+  }
+  .js .is-typed .type-char {
+    opacity: 1;
+    transform: none;
+  }
 }
 /* A line under a typed heading starts once the heading is nearly done. */
 .type-after {

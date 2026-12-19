@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PlusIcon } from "@/components/icons";
 import type { Experience } from "@/lib/content";
 import { experiencePhoto, imgProps } from "@/lib/photo";
+import { Typed } from "@/components/motion/Typed";
 
 /** The old site's "Why Terravana", word for word. */
 const REASONS = [
@@ -45,8 +46,8 @@ export function WhyTerravana({ experiences }: { experiences: Experience[] }) {
           <p className="section-label">
             Why Terravana
           </p>
-          <h2 id="why-terravana" className="h-xl mt-6 max-w-[14ch]">
-            Built on trust, driven by intention
+          <h2 id="why-terravana" className="h-xl mt-6 max-w-[14ch]" data-type>
+            <Typed>Built on trust, driven by intention</Typed>
           </h2>
           <p className="mt-6 text-lg text-soft">What separates Terravana from mass tourism.</p>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SparkIcon } from "@/components/icons";
+import { Typed } from "@/components/motion/Typed";
 
 export type Cell = {
   title: string;
@@ -90,8 +91,8 @@ export function Section({
       <div className="container-site grid gap-6 lg:grid-cols-[1fr_3fr] lg:gap-0" data-reveal>
         <p className="section-label lg:pt-3">{label}</p>
         <div>
-          <h2 id={id} className="h-lg max-w-[20ch]">
-            {title}
+          <h2 id={id} className="h-lg max-w-[20ch]" data-type>
+            <Typed>{title}</Typed>
           </h2>
           {intro ? <p className="mt-5 max-w-[48ch] text-lg text-soft">{intro}</p> : null}
         </div>

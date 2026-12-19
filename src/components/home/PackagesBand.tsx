@@ -4,6 +4,7 @@ import { SparkIcon } from "@/components/icons";
 import type { Package } from "@/lib/content";
 import { formatStartingPrice } from "@/lib/format";
 import { PHOTOS } from "@/lib/photos";
+import { Typed } from "@/components/motion/Typed";
 
 /** A full-width photo band, like the reference's "Combine": the visa + travel combos in numbered cells. */
 export function PackagesBand({ packages }: { packages: Package[] }) {
@@ -13,8 +14,8 @@ export function PackagesBand({ packages }: { packages: Package[] }) {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/25 to-black/75" />
 
       <div className="container-site pt-20 md:pt-28" data-reveal>
-        <h2 id="combine" className="h-xl">
-          Travel + Visa
+        <h2 id="combine" className="h-xl" data-type>
+          <Typed>Travel + Visa</Typed>
         </h2>
         <ul className="mt-6 text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.02] font-semibold tracking-[-0.05em]">
           {["Visa", "Flight", "Hotel"].map((w) => (

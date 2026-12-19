@@ -8,6 +8,7 @@ import { SocialLinks } from "@/components/layout/SocialLinks";
 import { getPosts, getTestimonials } from "@/lib/content";
 import { PHOTOS } from "@/lib/photos";
 import { FOOTER_NAV, PLAN_TRIP_HREF, SITE, whatsappLink } from "@/lib/site";
+import { Typed } from "@/components/motion/Typed";
 
 const BIG_LINKS = [
   { label: "Services", href: "/services" },
@@ -40,7 +41,7 @@ export async function SiteFooter() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
           <div className="flex min-h-[26rem] flex-col justify-end gap-8 p-6 md:min-h-[22rem] md:flex-row md:items-end md:justify-between md:p-10">
             <div className="max-w-xl">
-              <h2 className="h-lg">Ready to start your journey?</h2>
+              <h2 className="h-lg" data-type><Typed>Ready to start your journey?</Typed></h2>
               <p className="mt-4 text-lg text-white/80">
                 Tell us your vision, and we&rsquo;ll curate an experience that exceeds your expectations.
               </p>

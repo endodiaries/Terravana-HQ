@@ -4,6 +4,7 @@ import { SparkIcon } from "@/components/icons";
 import { SectionIntro } from "@/components/home/SectionIntro";
 import type { Service } from "@/lib/content";
 import { SERVICE_PHOTOS } from "@/lib/photos";
+import { Typed } from "@/components/motion/Typed";
 
 /** Where each main service leads (pages built in phase 4). */
 export const SERVICE_HREF: Record<string, string> = {
@@ -29,7 +30,7 @@ export function ServicesGrid({
     <section aria-labelledby={intro ? "what-we-do" : undefined} aria-label={intro ? undefined : "Main services"} className={intro ? "pt-24 md:pt-36" : ""}>
       {intro ? (
         <SectionIntro id="what-we-do" label="What we do" title="From visas to experiences, we handle it all">
-          <p className="lead mt-6 max-w-[40ch] text-soft type-after" data-type>Everything you need for seamless travel, under one roof.</p>
+          <p className="lead mt-6 max-w-[40ch] text-soft type-after" data-type><Typed>Everything you need for seamless travel, under one roof.</Typed></p>
         </SectionIntro>
       ) : null}
 

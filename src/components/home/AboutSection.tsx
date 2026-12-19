@@ -4,6 +4,7 @@ import { SparkIcon } from "@/components/icons";
 import { SectionIntro } from "@/components/home/SectionIntro";
 import type { Stat } from "@/lib/content";
 import { PHOTOS } from "@/lib/photos";
+import { Typed } from "@/components/motion/Typed";
 
 /** The old site's trust points (its scrolling strip). */
 const TRUST_POINTS = ["Handpicked partners", "Visa advisory & support", "Fully curated experiences", "24/7 concierge support"];
@@ -27,12 +28,12 @@ export function AboutSection({ stats }: { stats: Stat[] }) {
 
         <div className="flex flex-col lg:pl-6">
           <p className="lead max-w-[30ch] text-[clamp(1.375rem,2.2vw,1.875rem)] [--type-step:14ms]" data-type>
-            We go beyond bookings to design journeys that balance comfort, culture, and purpose, tailored to each
-            client&rsquo;s needs.
+            <Typed>We go beyond bookings to design journeys that balance comfort, culture, and purpose, tailored to each
+            client&rsquo;s needs.</Typed>
           </p>
           <p className="mt-6 max-w-[48ch] text-soft [--type-start:1500ms] [--type-step:10ms]" data-type>
-            Every journey is thoughtfully planned, responsibly executed, and supported from start to finish. We stand for
-            quality, attention to detail, and calm professionalism.
+            <Typed>Every journey is thoughtfully planned, responsibly executed, and supported from start to finish. We stand for
+            quality, attention to detail, and calm professionalism.</Typed>
           </p>
 
           {stats.length ? (

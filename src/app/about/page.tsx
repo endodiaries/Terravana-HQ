@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/page/PageIntro";
 import { PhotoCards } from "@/components/page/PhotoCards";
 import { WidePhoto } from "@/components/page/WidePhoto";
 import { PAGE_PHOTOS } from "@/lib/photos";
+import { Typed } from "@/components/motion/Typed";
 
 export const metadata: Metadata = {
   title: "About",
@@ -51,8 +52,8 @@ export default function AboutPage() {
         <div className="grid gap-6 lg:grid-cols-[1fr_3fr] lg:gap-0">
           <p className="section-label lg:pt-3">Our mission</p>
           <div>
-            <h2 id="mission" className="h-lg">
-              Lifestyle over tourism
+            <h2 id="mission" className="h-lg" data-type>
+              <Typed>Lifestyle over tourism</Typed>
             </h2>
             <p className="mt-10 max-w-[30ch] text-[clamp(1.5rem,2.6vw,2.5rem)] leading-[1.2] font-medium tracking-[-0.035em]" data-words>
               We handle the full journey, from visa advisory and documentation support to travel planning, accommodation,
