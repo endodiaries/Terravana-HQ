@@ -77,7 +77,7 @@ export function DestinationsGrid({
                   {highlights(d.summary).map((h) => (
                     <li key={h} className="flex items-center justify-between gap-4 border-b border-line py-2.5 last:border-b-0">
                       {h}
-                      <span aria-hidden="true" className="size-2 shrink-0 bg-sun" />
+                      <span aria-hidden="true" className="size-3 shrink-0 spark" />
                     </li>
                   ))}
                 </ul>

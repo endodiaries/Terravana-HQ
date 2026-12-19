@@ -49,7 +49,7 @@ export function Cells({
                 {item.list.map((line) => (
                   <li key={line} className="flex items-center justify-between gap-4 border-b border-line py-2.5 last:border-b-0">
                     {line}
-                    <span aria-hidden="true" className="size-2 shrink-0 bg-sun" />
+                    <span aria-hidden="true" className="size-3 shrink-0 spark" />
                   </li>
                 ))}
               </ul>

@@ -23,7 +23,7 @@ async function Gate({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-line bg-night/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-4 px-4 md:px-6">
           <Link href="/admin" className="flex min-h-11 items-center gap-2.5 font-semibold tracking-tight">
-            <span aria-hidden="true" className="size-3 border-[2.5px] border-sun" />
+            <span aria-hidden="true" className="size-3.5 spark" />
             Terravana <span className="font-normal text-soft">admin</span>
           </Link>
           <div className="flex items-center text-[0.9375rem]">

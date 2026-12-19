@@ -79,7 +79,7 @@ export default async function OverviewPage() {
           <ul className="mt-4 grid gap-3">
             {todo.map((s) => (
               <li key={s.key} className="flex gap-3">
-                <span aria-hidden="true" className="mt-2 size-2 shrink-0 bg-sun" />
+                <span aria-hidden="true" className="mt-1.5 size-3 shrink-0 spark" />
                 <span>
                   <span className="font-medium">{s.label}:</span> <span className="text-soft">{s.fix}</span>
                 </span>

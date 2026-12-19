@@ -53,7 +53,7 @@ export function AboutSection({ stats }: { stats: Stat[] }) {
             <ul className="mt-12 grid gap-x-6 gap-y-4 border-t border-line pt-8 sm:grid-cols-2 lg:mt-auto">
               {TRUST_POINTS.map((point) => (
                 <li key={point} className="flex items-center gap-3 font-medium tracking-tight">
-                  <span aria-hidden="true" className="size-2.5 shrink-0 bg-sun" />
+                  <span aria-hidden="true" className="size-3.5 shrink-0 spark" />
                   {point}
                 </li>
               ))}

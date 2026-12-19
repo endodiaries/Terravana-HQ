@@ -110,7 +110,7 @@ export default function PrivacyPage() {
                 <ul className="mt-4 border-t border-line">
                   {s.list.map((item) => (
                     <li key={item} className="flex items-start gap-4 border-b border-line py-3">
-                      <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 bg-sun" />
+                      <span aria-hidden="true" className="mt-2 size-3 shrink-0 spark" />
                       {item}
                     </li>
                   ))}

@@ -49,7 +49,7 @@ function Links({ path }: { path: string }) {
                     aria-current={active ? "page" : undefined}
                     className={`flex min-h-11 items-center px-3 text-[0.9375rem] ${active ? "bg-surface-2 font-semibold text-white" : "text-soft hover:bg-surface hover:text-white"}`}
                   >
-                    {active ? <span aria-hidden="true" className="mr-2.5 size-2 bg-sun" /> : null}
+                    {active ? <span aria-hidden="true" className="mr-2.5 size-3 spark" /> : null}
                     {l.label}
                   </Link>
                 </li>
