@@ -38,7 +38,7 @@ export function Hero() {
         />
 
         <div className="relative z-10 mt-8 flex w-full justify-center sm:w-auto">
-          <Link href={PLAN_TRIP_HREF} className="btn btn-sun w-full sm:w-auto">
+          <Link href={PLAN_TRIP_HREF} className="btn btn-white w-full sm:w-auto">
             Plan Your Trip
             <SparkIcon className="size-4" />
           </Link>
