@@ -19,18 +19,15 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/15 to-black/55" />
 
-      <div className="container-site flex flex-1 flex-col items-center justify-center pt-24 pb-10 text-center">
+      <div className="container-site flex flex-1 flex-col items-center justify-end pt-28 pb-[16svh] text-center">
         <h1>
           <span className="display block">Travel</span>
-          <span className="mt-3 block text-[clamp(1.375rem,2.4vw,2rem)] leading-tight font-semibold tracking-[-0.045em]">
-            made easy.
+          <span className="mx-auto mt-4 block max-w-[40ch] text-[clamp(1.5rem,2.7vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.05em] text-balance">
+            made easy. From visa advisory to curated experiences, we handle your entire journey.
           </span>
         </h1>
-        <p className="mt-1 max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-tight font-semibold tracking-[-0.045em]">
-          From visa advisory to curated experiences, we handle your entire journey.
-        </p>
 
-        <div className="mt-10 flex w-full justify-center sm:w-auto">
+        <div className="mt-8 flex w-full justify-center sm:w-auto">
           <Link href={PLAN_TRIP_HREF} className="btn btn-sun w-full sm:w-auto">
             Plan Your Trip
             <ArrowRightIcon className="size-4" />
