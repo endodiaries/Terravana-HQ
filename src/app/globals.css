@@ -242,3 +242,8 @@ body:has(.admin-shell) .shop-chrome {
 @media (max-width: 639px) {
   body:has(section[aria-labelledby="cookie-title"]) aside[aria-label="Chat on WhatsApp"] { display: none; }
 }
+
+/* The hero's giraffe cut-out: shaded like the photo beneath it so the two read as one picture. */
+.hero-foreground {
+  filter: brightness(0.82);
+}

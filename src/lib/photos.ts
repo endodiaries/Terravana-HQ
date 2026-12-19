@@ -14,6 +14,7 @@ import flight from "../../public/photos/flight.jpg";
 import footer from "../../public/photos/footer.jpg";
 import group from "../../public/photos/group.jpg";
 import hero from "../../public/photos/hero.jpg";
+import heroGiraffes from "../../public/photos/hero-giraffes.webp";
 import hotel from "../../public/photos/hotel.jpg";
 import islands from "../../public/photos/islands.jpg";
 import lobby from "../../public/photos/lobby.jpg";
@@ -28,6 +29,9 @@ import wellness from "../../public/photos/wellness.jpg";
  * Terravana sends its own. Phase 8 moves photos to Cloudinary and Admin.
  */
 export const PHOTOS = { hero, about, band, footer };
+
+/** The hero's giraffes cut out of the same photo, laid over the word Travel for depth. */
+export const HERO_FOREGROUND = heroGiraffes;
 
 /** Photos for the inner pages (phase 4). */
 export const PAGE_PHOTOS = {
